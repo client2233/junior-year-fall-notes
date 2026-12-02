@@ -1,0 +1,263 @@
+{
+  "main": {
+    "id": "55c417c2c817994c",
+    "type": "split",
+    "children": [
+      {
+        "id": "89d6b1a887105adf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "255419bcc137d161",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "随机过程/05-期望与矩（直观）.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "05-期望与矩（直观）"
+            }
+          },
+          {
+            "id": "db19e4bf530f2bb8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "图论/17-Hamilton圈与充分条件.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "17-Hamilton圈与充分条件"
+            }
+          },
+          {
+            "id": "5fc3d7f335cec77e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "泛函分析/07-Banach空间·完备化与紧性.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "07-Banach空间·完备化与紧性"
+            }
+          },
+          {
+            "id": "5c56304ba4186875",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "算法设计/06-分治·递推关系与逆序计数.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "06-分治·递推关系与逆序计数"
+            }
+          },
+          {
+            "id": "f281011de226d189",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "信息论/02-数据处理不等式、Fano与信源编码定理.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02-数据处理不等式、Fano与信源编码定理"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d5f66f4c45196c88",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "db15022718a0670b",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-folder-closed",
+          "title": "文件列表"
+        }
+      },
+      {
+        "id": "1aa2d5077f61c2f1",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "搜索"
+        }
+      },
+      {
+        "id": "4bb817b610637fc5",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "标签"
+        }
+      },
+      {
+        "id": "469649ccb5742d4f",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "添加笔记属性"
+        }
+      },
+      {
+        "id": "bef914aa0c9b9e5c",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-bookmark",
+          "title": "书签"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "cbdde1d4f5a7aef2",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "59f1f484a51221db",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "算法设计/05-贪心·Huffman编码与数据压缩.md",
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-coming-in",
+          "title": "反向链接"
+        }
+      },
+      {
+        "id": "e8f79179f0c6a3e5",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "file": "随机过程/07-积分的性质与收敛定理.md",
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "出链"
+        }
+      },
+      {
+        "id": "eff3c07051e355a5",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "file": "随机过程/07-积分的性质与收敛定理.md",
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "大纲"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "f281011de226d189",
+  "lastOpenFiles": [
+    "算法设计/06-分治·递推关系与逆序计数.md",
+    "算法设计/05-贪心·Huffman编码与数据压缩.md",
+    "算法设计/04-贪心·最短路径与最小生成树.md",
+    "泛函分析/07-Banach空间·完备化与紧性.md",
+    "图论/14-Menger定理.md",
+    "图论/17-Hamilton圈与充分条件.md",
+    "随机过程/05-期望与矩（直观）.md",
+    "图论/16-Euler遍历与圈分解.md",
+    "图论/15-平均度与高连通子图.md",
+    "信息论/02-数据处理不等式、Fano与信源编码定理.md",
+    "强化学习/08-蒙特卡洛方法.md",
+    "强化学习/07-公式推导全集.md",
+    "强化学习/06-动态规划方法.md",
+    "强化学习/04-贝尔曼方程与状态值.md",
+    "强化学习/03-马尔科夫决策过程.md",
+    "强化学习/01-强化学习概论.md",
+    "算法设计/11-动态规划·序列比对.md",
+    "算法设计/10-动态规划·背包问题与RNA二级结构.md",
+    "随机过程/04-概率分布.md",
+    "随机过程/03-欧氏空间上的测度与可测函数.md",
+    "随机过程/02-测度的扩张.md",
+    "随机过程/01-测度与概率空间.md",
+    "泛函分析/06-可分Banach空间.md",
+    "泛函分析/05-Banach空间.md",
+    "图论/13-耳分解.md",
+    "图论/12-连通度与块.md",
+    "数据结构/sketch-02-2411209-linear-table1.pdf"
+  ]
+}
