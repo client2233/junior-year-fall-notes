@@ -328,13 +328,13 @@ $$
 (22.1) 是齐次方程。加上热源就是
 
 $$
-\begin{cases}\dfrac{\partial u}{\partial t}-\Delta u=f(x,t), & (x,t)\in\mathbb R^n\times(0,+\infty),\\[6pt] u(x,0)=\varphi(x), & x\in\mathbb R^n .\end{cases}\tag{22.8}
+\begin{cases}\dfrac{\partial u}{\partial t}-\Delta u=f(x,t), & (x,t)\in\mathbb R^n\times(0,+\infty),\\[6pt] u(x,0)=\varphi(x), & x\in\mathbb R^n .\end{cases}\tag{22.9}
 $$
 
 结论：解为
 
 $$
-\boxed{\ u(x,t)=\underbrace{\frac{1}{(4\pi t)^{n/2}}\int_{\mathbb R^n}\varphi(y)e^{-\frac{|x-y|^2}{4t}}dy}_{=\,G_t*\varphi}+\underbrace{\int_0^t\!\!\int_{\mathbb R^n}\frac{f(y,\tau)}{(4\pi(t-\tau))^{n/2}}e^{-\frac{|x-y|^2}{4(t-\tau)}}dy\,d\tau}_{=\,\int_0^tG_{t-\tau}*f(\cdot,\tau)\,d\tau}\ }\tag{22.9}
+\boxed{\ u(x,t)=\underbrace{\frac{1}{(4\pi t)^{n/2}}\int_{\mathbb R^n}\varphi(y)e^{-\frac{|x-y|^2}{4t}}dy}_{=\,G_t*\varphi}+\underbrace{\int_0^t\!\!\int_{\mathbb R^n}\frac{f(y,\tau)}{(4\pi(t-\tau))^{n/2}}e^{-\frac{|x-y|^2}{4(t-\tau)}}dy\,d\tau}_{=\,\int_0^tG_{t-\tau}*f(\cdot,\tau)\,d\tau}\ }\tag{22.10}
 $$
 
 结构与在 [[20-Duhamel原理与齐次化]] 里完全一样 —— **齐次解 + 源项沿时间的叠加**，只是那里的「传播子」是 $e^{(t-\tau)A}$（特征展开），这里是热核 $G_{t-\tau}$。
@@ -351,7 +351,7 @@ $$
 \partial_tu_2=f(\cdot,t)+\int_0^t\Delta G_{t-\tau}*f(\cdot,\tau)\,d\tau=f(\cdot,t)+\Delta u_2 .
 $$
 
-初值：$u_2(x,0)=\int_0^0(\cdots)=0$ ✓。由线性性，$G_t*\varphi+u_2$ 满足 (22.8)。$\square$
+初值：$u_2(x,0)=\int_0^0(\cdots)=0$ ✓。由线性性，$G_t*\varphi+u_2$ 满足 (22.9)。$\square$
 
 > **要点（$G_0=\delta_0$ 这一句是全部关键）**　只要承认「$t\to0^+$ 时 $G_t$ 是近似单位、极限为 $\delta_0$」，Duhamel 原理就从有界区域原封不动搬到全空间。因为 $G_t$ 恰好是「从一点出发的热量分布」，$G_{t-\tau}*f(\cdot,\tau)$ 就是「$\tau$ 时刻注入的那一层热量，自由扩散 $t-\tau$ 时间后的样子」。**热核的半群性质 $G_t*G_s=G_{t+s}$（§22.5 第 2 条）保证了这种"接力式"解释自洽。**
 
