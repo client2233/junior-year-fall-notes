@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "图论/17-Hamilton圈与充分条件.md",
+                "file": "图论/20-点覆盖与支配.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "17-Hamilton圈与充分条件"
+              "title": "20-点覆盖与支配"
             }
           },
           {
@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "泛函分析/08-Hilbert空间·基本性质.md",
+                "file": "泛函分析/11-Hilbert空间·正交基.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "08-Hilbert空间·基本性质"
+              "title": "11-Hilbert空间·正交基"
             }
           },
           {
@@ -119,8 +119,7 @@
               "title": "20-多项式逼近·三角逼近与离散Fourier变换"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -216,7 +215,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "泛函分析/08-Hilbert空间·基本性质.md",
+            "file": "随机过程/05-期望与矩（直观）.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -272,8 +271,17 @@
       "bases:新建数据库": false
     }
   },
-  "active": "5fc3d7f335cec77e",
+  "active": "255419bcc137d161",
   "lastOpenFiles": [
+    "数值分析/20-多项式逼近·三角逼近与离散Fourier变换.md",
+    "图论/20-点覆盖与支配.md",
+    "图论/19-Hall条件与亏量.md",
+    "图论/18-匹配与交错道路.md",
+    "图论/17-Hamilton圈与充分条件.md",
+    "泛函分析/11-Hilbert空间·正交基.md",
+    "泛函分析/10-Hilbert空间·正交分解.md",
+    "泛函分析/09-Hilbert空间·最佳逼近.md",
+    "泛函分析/08-Hilbert空间·基本性质.md",
     "生物信息学/13-3-过拟合·剪枝·CART与基尼.md",
     "生物信息学/13-2-ID3算例·买计算机.md",
     "生物信息学/13-1-决策树与ID3·熵与信息增益.md",
@@ -291,15 +299,6 @@
     "数理方程/32-波方程的分离变量法.md",
     "数理方程/31-线性波方程的能量泛函与四种边值问题.md",
     "数值分析/21-第三章习题与教材对照.md",
-    "泛函分析/07-Banach空间·完备化与紧性.md",
-    "数值分析/20-多项式逼近·三角逼近与离散Fourier变换.md",
-    "数值分析/19-多项式逼近·离散最小二乘.md",
-    "数值分析/18-多项式逼近·最佳平方逼近与正交多项式.md",
-    "数值分析/17-多项式逼近·内积空间的最佳逼近.md",
-    "数值分析/16-多项式逼近·Chebyshev多项式与最小零偏差.md",
-    "数值分析/15-多项式逼近·Remes算法与插值序列.md",
-    "数值分析/14-多项式逼近·Chebyshev交错定理.md",
-    "数值分析/13-多项式逼近·赋范空间与最佳逼近元的存在性.md",
     "数据结构/sketch-07-2411209-tree1.pdf",
     "数据结构/sketch-06-2411209-array.pdf",
     "数据结构/sketch-02-2411209-linear-table1.pdf"
