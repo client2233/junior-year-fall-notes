@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "随机过程/20-Kolmogorov0-1律.md",
-                "mode": "preview",
-                "source": false
+                "file": "随机过程/随机过程作业(1)详解与知识点复习.md",
+                "mode": "source",
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "20-Kolmogorov0-1律"
+              "title": "随机过程作业(1)详解与知识点复习"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "图论/20-点覆盖与支配.md",
+                "file": "图论/28-完美图·Kneser图与列表染色.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20-点覆盖与支配"
+              "title": "28-完美图·Kneser图与列表染色"
             }
           },
           {
@@ -55,12 +55,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "算法设计/06-分治·递推关系与逆序计数.md",
+                "file": "算法设计/12-网络流·最大流与最小割.md",
                 "mode": "preview",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "06-分治·递推关系与逆序计数"
+              "title": "12-网络流·最大流与最小割"
             }
           },
           {
@@ -71,7 +71,7 @@
               "state": {
                 "file": "信息论/03-信息论期末复习笔记：无损信源编码与数据压缩.md",
                 "mode": "preview",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "03-信息论期末复习笔记：无损信源编码与数据压缩"
@@ -83,12 +83,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数理方程/数理方程第一至第四次作业详解与思路分析.md",
+                "file": "数理方程/33-波方程的Cauchy问题与dAlembert公式.md",
                 "mode": "preview",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "数理方程第一至第四次作业详解与思路分析"
+              "title": "33-波方程的Cauchy问题与dAlembert公式"
             }
           },
           {
@@ -97,12 +97,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数据结构/05-数组与特殊矩阵.md",
+                "file": "数据结构/08-查找.md",
                 "mode": "preview",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "05-数组与特殊矩阵"
+              "title": "08-查找"
             }
           },
           {
@@ -111,12 +111,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数值分析/20-多项式逼近·三角逼近与离散Fourier变换.md",
+                "file": "数值分析/26-非线性方程·二分法与不动点迭代.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20-多项式逼近·三角逼近与离散Fourier变换"
+              "title": "26-非线性方程·二分法与不动点迭代"
             }
           },
           {
@@ -132,8 +132,23 @@
               "icon": "lucide-file",
               "title": "09-MC 与 TD"
             }
+          },
+          {
+            "id": "b5e52e4b0c32e9f4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "生物信息学/07-1-分子进化·系统树与距离矩阵.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "07-1-分子进化·系统树与距离矩阵"
+            }
           }
-        ]
+        ],
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -229,7 +244,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "随机过程/20-Kolmogorov0-1律.md",
+            "file": "数据结构/08-查找.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -285,34 +300,44 @@
       "bases:新建数据库": false
     }
   },
-  "active": "255419bcc137d161",
+  "active": "dbcf8a337c561c08",
   "lastOpenFiles": [
-    "随机过程/19-随机级数收敛.md",
-    "随机过程/18-强大数律的应用.md",
-    "随机过程/17-Borel-Cantelli与强大数定律.md",
-    "随机过程/16-弱大数律的应用.md",
-    "随机过程/15-弱大数定律.md",
-    "随机过程/14-随机过程与有限维分布.md",
-    "随机过程/13-条件期望的公理化.md",
-    "随机过程/12-条件概率与初等条件期望.md",
-    "随机过程/11-独立性.md",
-    "随机过程/10-随机向量与联合分布.md",
-    "随机过程/09-乘积测度与Fubini定理.md",
-    "图论/20-点覆盖与支配.md",
-    "强化学习/09-MC 与 TD.md",
-    "强化学习/08-蒙特卡洛方法.md",
-    "强化学习/07-公式推导全集.md",
     "泛函分析/17-大定理·Hahn-Banach延拓定理.md",
-    "泛函分析/11-Hilbert空间·正交基.md",
-    "随机过程/08-期望（测度论）.md",
-    "随机过程/07-积分的性质与收敛定理.md",
-    "随机过程/06-可测函数的积分.md",
-    "随机过程/05-期望与矩（直观）.md",
-    "随机过程/20-Kolmogorov0-1律.md",
-    "数值分析/28-非线性方程·重根处理与非线性方程组.md",
-    "数值分析/27-非线性方程·局部收敛与Newton法.md",
+    "图论/28-完美图·Kneser图与列表染色.md",
+    "图论/27-色多项式与高色数构造.md",
+    "数据结构/08-查找.md",
+    "信息论/03-信息论期末复习笔记：无损信源编码与数据压缩.md",
+    "图论/26-顶点染色与临界结构.md",
+    "图论/25-Ramsey理论与概率方法.md",
+    "图论/18-匹配与交错道路.md",
+    "图论/19-Hall条件与亏量.md",
+    "图论/20-点覆盖与支配.md",
+    "图论/29-平面图与对偶.md",
     "数值分析/26-非线性方程·二分法与不动点迭代.md",
+    "强化学习/09-MC 与 TD.md",
+    "算法设计/12-网络流·最大流与最小割.md",
+    "泛函分析/16-连续线性算子·投影算子.md",
+    "生物信息学/07-1-分子进化·系统树与距离矩阵.md",
+    "生物信息学/06-5-感知机·原始形式与对偶形式.md",
+    "数理方程/33-波方程的Cauchy问题与dAlembert公式.md",
+    "数理方程/32-波方程的分离变量法.md",
     "数值分析/25-数值微分·插值型求导公式.md",
+    "数值分析/24-数值积分·Gauss型求积公式.md",
+    "数值分析/23-数值积分·复化求积与自适应算法.md",
+    "数值分析/22-数值积分·求积公式与代数精度.md",
+    "数值分析/20-多项式逼近·三角逼近与离散Fourier变换.md",
+    "数理方程/31-线性波方程的能量泛函与四种边值问题.md",
+    "数理方程/08-Green恒等式与Green表示公式.md",
+    "图论/images/fig-30-1-风车图.png",
+    "图论/images/fig-29-2-逐边构造对偶.png",
+    "图论/images/fig-29-1-K5减边三角剖分.png",
+    "图论/images/fig-28-2-K33列表.png",
+    "图论/images/fig-28-1-Kneser52.png",
+    "图论/images/fig-27-1-MycielskiC5.png",
+    "图论/images/fig-26-3-三点选取引理.png",
+    "图论/images/fig-26-2-K4细分.png",
+    "图论/images/fig-26-1-4临界图.png",
+    "图论/images/fig-25-2-R34反例.png",
     "数据结构/sketch-07-2411209-tree1.pdf",
     "数据结构/sketch-06-2411209-array.pdf",
     "数据结构/sketch-02-2411209-linear-table1.pdf"
