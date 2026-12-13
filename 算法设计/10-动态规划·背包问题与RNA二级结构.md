@@ -37,16 +37,16 @@
 
 于是立即得到递推式：
 
-> **递推式**
->
-> $$
-> OPT(i,w)=
-> \begin{cases}
-> 0 & i=0 \\[4pt]
-> OPT(i-1,w) & w_i>w \\[4pt]
-> \max\bigl\{OPT(i-1,w),\ v_i+OPT(i-1,\,w-w_i)\bigr\} & \text{otherwise}
-> \end{cases}
-> $$
+**递推式**
+
+$$
+OPT(i,w)=
+\begin{cases}
+0 & i=0 \\[4pt]
+OPT(i-1,w) & w_i>w \\[4pt]
+\max\bigl\{OPT(i-1,w),\ v_i+OPT(i-1,\,w-w_i)\bigr\} & \text{otherwise}
+\end{cases}
+$$
 
 > **要点**　"增加一个变量重新进行动态规划，会变成更小的子问题" —— 状态维数上去了，但每个子问题的规模降下来了。这是 DP 里最常用的一招。
 
@@ -154,24 +154,24 @@ $$
 
 三种情形（注意 $i\ge j-4$ 时区间太短，不可能配对）：
 
-> **定理 6.13**
->
-> $$
-> OPT(i,j)=
-> \begin{cases}
-> 0 & i\ge j-4 \\[6pt]
-> OPT(i,j-1) & \text{碱基 } b_j \text{ 没有配对} \\[6pt]
-> 1+\max_{t}\bigl\{OPT(i,t-1)+OPT(t+1,j-1)\bigr\} & b_j \text{ 与 } b_t \text{ 配对}
-> \end{cases}
-> $$
->
-> 更紧凑地写成一行：
->
-> $$
-> OPT(i,j)=\max\Bigl\{\,OPT(i,j-1),\ \ 1+\max_{t}\bigl\{OPT(i,t-1)+OPT(t+1,j-1)\bigr\}\Bigr\}
-> $$
->
-> 其中 $\max_t$ 取遍所有使得 $b_t$ 与 $b_j$ **构成一对被允许的碱基**、且满足 $i\le t<j-4$ 的 $t$。
+**定理 6.13**
+
+$$
+OPT(i,j)=
+\begin{cases}
+0 & i\ge j-4 \\[6pt]
+OPT(i,j-1) & \text{碱基 } b_j \text{ 没有配对} \\[6pt]
+1+\max_{t}\bigl\{OPT(i,t-1)+OPT(t+1,j-1)\bigr\} & b_j \text{ 与 } b_t \text{ 配对}
+\end{cases}
+$$
+
+更紧凑地写成一行：
+
+$$
+OPT(i,j)=\max\Bigl\{\,OPT(i,j-1),\ \ 1+\max_{t}\bigl\{OPT(i,t-1)+OPT(t+1,j-1)\bigr\}\Bigr\}
+$$
+
+其中 $\max_t$ 取遍所有使得 $b_t$ 与 $b_j$ **构成一对被允许的碱基**、且满足 $i\le t<j-4$ 的 $t$。
 
 > **订正**　幻灯片上把"区间太短"的判据写成 $i>j-4$。按配对条件 $i<j-4$，正确的写法是 $i\ge j-4$（此时区间内任何两点的下标差都不足 5，不可能形成合法配对）。边界取等号与否直接影响 $OPT$ 的取值，以本式为准。
 

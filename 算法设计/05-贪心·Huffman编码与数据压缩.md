@@ -19,9 +19,7 @@
 **例**：$S=\{a,b,c,d,e\}$，定义如下的编码方式
 
 $$
-
 \gamma(a)=11,\quad \gamma(b)=01,\quad \gamma(c)=001,\quad \gamma(d)=100,\quad \gamma(e)=000
-
 $$
 
 前缀码的好处是**可以无歧义地即时译码 (instantaneous code)**——从左往右读，一旦读出的位串等于某个 $\gamma(x)$ 就立即输出 $x$，不需要回溯。
@@ -31,17 +29,13 @@ $$
 假设对每一个字母 $x\in S$，文本中等于字母 $x$ 的频率为 $f_x$，字母总量为 1。那么编码总长度为
 
 $$
-
 \sum_{x\in S} f_x\cdot|\gamma(x)|
-
 $$
 
 我们的目标：使得每个字母的平均位数
 
 $$
-
 ABL(\gamma)=\sum_{x\in S} f_x\,|\gamma(x)|
-
 $$
 
 **最小**。
@@ -51,9 +45,7 @@ $$
 - **1948** Claude Shannon 奠定了编码的**信息论基础**。宏观的结论：如果 $\gamma$ 是一种可译编码方案 (instantaneous code)，那么
 
 $$
-
 ABL(\gamma)\ \ge\ H(p_1,\dots,p_k)
-
 $$
 
 其中 $H$ 是**熵**。
@@ -71,7 +63,6 @@ $$
 可以知道
 
 $$
-
 |\gamma(x)|=\text{depth}_T(x),\qquad ABL(T)=\sum_{x\in S} f_x\cdot \text{depth}_T(x)
 $$
 
@@ -94,12 +85,10 @@ $S=\{a,b,c,d,e\}$，$f_a=0.32,\ f_b=0.25,\ f_c=0.20,\ f_d=0.18,\ f_e=0.05$。
 **例**：图中 (D) 中 $f_a+f_b=0.5$ 一组、$f_c+f_d+f_e$ 一组。
 
 $$
-
 ABL(\gamma_D)=0.25\times 3+0.25\times 2+0.5\times 2=2.25
 $$
 
 $$
-
 ABL(\gamma_C)=0.23\times 3+0.77\times 2=2.23
 $$
 
@@ -118,9 +107,7 @@ $$
 **证明**：交换 $u$ 与 $v$ 对应的两个字母，那么总和改变是
 
 $$
-
 (\text{depth}(v)-\text{depth}(u))(f_y-f_z)
-
 $$
 
 因为 $\text{depth}(u)<\text{depth}(v)$，而这个改变需要是非负数（否则原树就不是最优的），所以 $f_y\ge f_z$。
@@ -163,7 +150,6 @@ To construct a prefix code for an alphabet S, with given frequencies:
 ### 例：课件数据
 
 $$
-
 S=\{a,b,c,d,e\},\quad f_a=0.32,\ f_b=0.25,\ f_c=0.20,\ f_d=0.18,\ f_e=0.05
 $$
 
@@ -185,9 +171,7 @@ $$
 **证明**：$T$ 中 $y^*,z^*$ 的深度都比它们在 $T'$ 中的父亲 $\omega$ 大 1，其他叶子深度不变，故
 
 $$
-
 ABL(T)=ABL(T')+\text{depth}_{T'}(\omega)\cdot f_\omega+ (1\cdot f_\omega)
-
 $$
 
 而 $\omega$ 是 $T'$ 的叶子，它的贡献在 $ABL(T')$ 中已经计入，两边相减即得 $ABL(T)=ABL(T')+f_\omega$。
@@ -200,9 +184,7 @@ $$
 2. 类似地，我们可以得到 $Z'$，满足
 
 $$
-
 ABL(Z')=ABL(Z)-f_\omega
-
 $$
 
 3. 于是 $ABL(Z')<ABL(T')$，与作为 $S'$ 前缀码的 $T'$ 的最优性相矛盾。
@@ -226,7 +208,6 @@ $$
 - 研究方向：压缩技术的能力与计算代价之间找到一个合适的平衡点。
 
 $$
-
 \text{LZW, grammar based coding, etc.}
 $$
 
