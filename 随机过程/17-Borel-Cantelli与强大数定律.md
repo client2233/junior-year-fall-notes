@@ -371,61 +371,7 @@ $\square$
 
 **第二引理的独立性不能弱化。** 反例：$A_n=A$（所有事件相同），$P(A)=p\in(0,1)$，则 $\sum P=\infty$ 但 i.o. 的概率是 $p$ 不是 $1$。所以"$\sum=\infty$"单独不足以推出 i.o.。
 
-## 17.6 练习：$\log^{+}$ 引理
-
-**引理（1.1.2.1）**　设 $\zeta_1,\zeta_2,\dots$ 独立同分布于 $\zeta$。则对任意 $c>1$，
-
-$$
-E(\log^{+}\zeta)<\infty\ \Longrightarrow\ \sum_{n\ge1}c^{-n}\zeta_n<\infty\ \text{a.s.};
-$$
-
-$$
-E(\log^{+}\zeta)=\infty\ \Longrightarrow\ \limsup_{n\to\infty}c^{-n}\zeta_n=\infty\ \text{a.s.}
-$$
-
-（$\log^{+}x=\max\{\log x,0\}$。这里 $\zeta\ge0$。）
-
-**证明**　记 $X=\log^{+}\zeta\ge0$。由尾积分公式，
-
-$$
-E[X]=\int_0^{\infty}P(X>x)\,dx\ \asymp\ \sum_{n=1}^{\infty}P(X>n)=\sum_{n=1}^{\infty}P\big(\zeta>e^{n}\big).
-$$
-
-把 $e^{n}$ 换成 $c^{n}$（$c>1$）：$P(\zeta>c^{n})=P(X>n\ln c)$，故
-
-$$
-\sum_{n\ge1}P(\zeta>c^{n})\ \asymp\ E[X] .\tag{17.4}
-$$
-
-（$\asymp$ 是因为两组网格只差常数因子，两端同敛散。）
-
-**情形 1：$E[X]<\infty$。** 由 (17.4)，$\sum_n P(\zeta_n>c^{n})<\infty$。由第一 Borel–Cantelli（不需要独立性，但这里本来就有），
-
-$$
-P(\zeta_n>c^{n}\ \text{i.o.})=0 .
-$$
-
-在补集上存在 $N$ 使 $n\ge N$ 时 $\zeta_n\le c^{n}$，于是 $c^{-n}\zeta_n\le1$ 最终成立。
-
-还要证趋于 $0$：对任意 $\varepsilon>0$，$\sum_n P(\zeta_n>\varepsilon c^{n})<\infty$（同上，网格换成 $\varepsilon c^{n}$，仍是几何网格），故 $P(\zeta_n>\varepsilon c^n$ i.o.$)=0$。于是 $c^{-n}\zeta_n\to0$ a.s.。
-
-从而 $\sum_n c^{-n}\zeta_n$ 逐项被几何级数控制（$n$ 大时 $c^{-n}\zeta_n\le\varepsilon$，且 $c^{-n}\zeta_n$ 自身可和），级数收敛 a.s.。
-
-**情形 2：$E[X]=\infty$。** 由 (17.4)，$\sum_n P(\zeta_n>c^{n})=\infty$。对任意 $K>0$，
-
-$$
-\sum_n P(\zeta_n>Kc^{n})=\infty
-$$
-
-（同样是几何网格，$\asymp E[\log^{+}(\zeta/K)]=\infty$）。事件 $\{\zeta_n>Kc^{n}\}$ 相互独立，由第二 Borel–Cantelli 引理，
-
-$$
-P\big(\zeta_n>Kc^{n}\ \text{i.o.}\big)=1 .
-$$
-
-故 $\limsup_n c^{-n}\zeta_n\ge K$ a.s.。$K$ 任意，取 $K=j$（可数），得 $\limsup=\infty$ a.s.。$\square$
-
-**用途**　这条引理在 [[19-随机级数收敛]] 里会用来处理"$\sum X_n/a_n$ 是否收敛"，也是判断 $\sum c^{-n}\zeta_n$ 型随机级数收敛的标准工具。它的实质是：**"$\log$ 的一阶矩"恰好是"几何网格上的尾概率可和"的临界条件**。
+> **注**　关于 $\log^+$ 引理（$c^{-n}\zeta_n$ 收敛性）的练习已汇总并合并至 [[21-习题与作业汇总解析]]。
 
 ## 订正
 
@@ -443,4 +389,4 @@ $$
 
 7. **第 32 页「$E|X_1|=\int_0^\infty P(|X_1|>y)dy\approx\sum_{n=1}^\infty P(|X_1|>n)=\sum_n P(|X_n|>n)$」用的是 $\approx$。** 严格是"同敛散"而非"相等"。这个区别在只需要"有限性"时无害，但若要用数值估计就会错一个常数因子。已改为 $\asymp$ 并注明两端只差有界因子。
 
-8. **第 30 页练习引理把 $c>1$ 作为条件写在前面，但证明里实际只需要 $c>1$ 保证 $c^n$ 是几何网格。** $c\le1$ 时 $c^{-n}\zeta_n$ 不减反增，结论完全不同（$c=1$ 时 $\zeta_n$ 本身要收敛，这与 $\log^+$ 矩无关）。已注明 $c>1$ 不可省。
+8. **第 30 页练习引理把 $c>1$ 作为条件写在前面，但证明里实际只需要 $c>1$ 保证 $c^n$ 是几何网格。** $c\le1$ 时 $c^{-n}\zeta_n$ 不减反增，结论完全不同（$c=1$ 时 $\zeta_n$ 本身要收敛，这与 $\log^+$ 矩无关）。已注明 $c>1$ 不可省（练习解答已合并至 [[21-习题与作业汇总解析]]）。

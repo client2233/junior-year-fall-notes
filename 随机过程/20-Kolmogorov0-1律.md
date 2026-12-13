@@ -189,81 +189,7 @@ $$
 
 两次 $\pi$-$\lambda$，一次"事件与自己独立"。**这类"独立性从有限维传到无穷维"的技巧，是 0-1 律、也是 [[11-独立性]] 整章的骨架。**
 
-## 20.5 练习：随机游走的 $\liminf$ 与 $\limsup$
-
-**练习**　$(X_n)$ 独立同分布，$E[X_n]=0$，$\operatorname{Var}(X_n)=\sigma^{2}\in(0,\infty)$。证明
-
-$$
-P\Big(\liminf_{n\to\infty}\frac{S_n}{\sqrt n}=-\infty,\ \limsup_{n\to\infty}\frac{S_n}{\sqrt n}=+\infty\Big)=1 .
-$$
-
-**证明**
-
-**第 1 步：把事件放进尾 $\sigma$-代数。** 由 20.3 第三条（取 $c_n=\sqrt n\to\infty$），对每个 $M>0$，
-
-$$
-\Big\{\liminf_n\frac{S_n}{\sqrt n}\le -M\Big\}=\Big\{\limsup_n\Big(-\frac{S_n}{\sqrt n}\Big)\ge M\Big\}\in\mathcal T .
-$$
-
-**第 2 步：0-1 律给概率只能是 $0$ 或 $1$。** 由 20.4，
-
-$$
-P\Big(\liminf_n\frac{S_n}{\sqrt n}\le -M\Big)\in\{0,1\} .
-$$
-
-**第 3 步：证明它不为 $0$。** 注意到
-
-$$
-\Big\{\liminf_n\frac{S_n}{\sqrt n}\le -M\Big\}\supseteq\Big\{\frac{S_n}{\sqrt n}\le -M\ \text{i.o.}\Big\}=\limsup_n\Big\{\frac{S_n}{\sqrt n}\le -M\Big\}.
-$$
-
-（若 $S_n/\sqrt n\le -M$ 无穷多次，则 $\liminf\le -M$。）
-
-由 Fatou 引理的事件版（[[17-Borel-Cantelli与强大数定律]] 17.1）：
-
-$$
-P\Big(\limsup_n\Big\{\frac{S_n}{\sqrt n}\le -M\Big\}\Big)\ge\limsup_{n\to\infty}P\Big(\frac{S_n}{\sqrt n}\le -M\Big).
-$$
-
-由中心极限定理（第 3 章），$S_n/\sqrt n\xrightarrow{d}Y\sim N(0,\sigma^{2})$，故
-
-$$
-P\Big(\frac{S_n}{\sqrt n}\le -M\Big)\ \longrightarrow\ P(Y\le -M)=\Phi\Big(-\frac{M}{\sigma}\Big)>0 .
-$$
-
-于是
-
-$$
-P\Big(\liminf_n\frac{S_n}{\sqrt n}\le -M\Big)\ge\Phi\Big(-\frac{M}{\sigma}\Big)>0 .
-$$
-
-由第 2 步只能是 $1$。
-
-**第 4 步：$M$ 任意。** 对每个 $M=j$（可数），
-
-$$
-P\Big(\liminf_n\frac{S_n}{\sqrt n}\le -j\Big)=1\ \Longrightarrow\ P\Big(\liminf_n\frac{S_n}{\sqrt n}=-\infty\Big)=1
-$$
-
-（取交，可数个概率为 $1$ 的事件之交仍为 $1$）。
-
-**第 5 步：$\limsup$ 同理。** 对 $-X_n$ 重复第 1–4 步（$E[-X_n]=0$，方差相同），得
-
-$$
-P\Big(\limsup_n\frac{S_n}{\sqrt n}=+\infty\Big)=1 .
-$$
-
-两个概率为 $1$ 的事件之交仍为 $1$，故结论成立。$\square$
-
-**要点（这是本页最重要的地方）**　讲义在这里划掉了一行，写：
-
-> ~~由 Kolmogorov 0-1 律，$P\big(S_n/\sqrt n\le -M\ \text{i.o.}\big)=0$ 或 $1$~~，然后问"$\{S_n/\sqrt n\le -M$ i.o.$\}$ 不是尾事件！为什么？"
-
-这个反问点出了最容易犯的错。$\{S_n/\sqrt n\le -M\ \text{i.o.}\}$ **不是**尾事件：$S_n$ 里含着 $S_m$ 的常数贡献，而 $S_m/\sqrt n$ 虽然随 $n$ 变小，但"$\le-M$ i.o."这个**集合**的成员资格依赖 $S_m$ 的符号与大小 —— 改动开头有限项可以把"无穷多次低于 $-M$"改成"只有有限次"（若 $S_n$ 本来在 $-M$ 附近徘徊）。
-
-**正确的顺序是**：先用 0-1 律处理 $\{\liminf\le -M\}$（**这个**是尾事件），再用 Fatou + CLT 把它从 $0$ 里排除掉。**不能**直接用 0-1 律处理 i.o. 事件。
-
-这个"i.o. 事件不是尾事件、但 $\liminf$ 事件是"的对比，考试里出现过多次。
+> **注**　关于随机游走 $\liminf/\limsup S_n/\sqrt{n}=\mp\infty$ 的练习及「i.o. 事件为何不是尾事件」辨析已汇总并合并至 [[21-习题与作业汇总解析]]。
 
 ## 订正
 
@@ -277,9 +203,9 @@ $$
 
 5. **第 54 页「易证 $\mathcal L$ 是一个 $\lambda$ 系（参考 P46 Th 2.1.7 的证明）」。** 三条性质（$\Omega$、补、可数不交并）必须逐条验证，尤其第三条要用 $P$ 的可数可加性；只说"易证"在考试里会失分。已在 20.4 第 3 步补全。
 
-6. **第 55 页被划掉的那行"由 0-1 律 $P(S_n/\sqrt n\le -M$ i.o.$)=0$ 或 $1$"是本页的核心教学点，但只写了"为什么？"没有答案。** 已在 20.5 的"要点"里说明：i.o. 事件不是尾事件（开头有限项可改变它），必须先换成 $\liminf$ 事件才能用 0-1 律。
+6. **第 55 页被划掉的那行"由 0-1 律 $P(S_n/\sqrt n\le -M$ i.o.$)=0$ 或 $1$"是本页的核心教学点，但只写了"为什么？"没有答案。** 已在 [[21-习题与作业汇总解析]] 中说明：i.o. 事件不是尾事件（开头有限项可改变它），必须先换成 $\liminf$ 事件才能用 0-1 律。
 
-7. **第 56 页「$P(\liminf S_n/\sqrt n\le -M)\ge P(S_n/\sqrt n\le -M$ i.o.$)$」这一步的方向容易被看反。** 说明：左边的事件是"存在无穷多个 $n$ 使 $S_n/\sqrt n\le -M$ 的**后果**"，故左边的集合更大、概率更大。已在 20.5 第 3 步补上这句解释。
+7. **第 56 页「$P(\liminf S_n/\sqrt n\le -M)\ge P(S_n/\sqrt n\le -M$ i.o.$)$」这一步的方向容易被看反。** 说明：左边的事件是"存在无穷多个 $n$ 使 $S_n/\sqrt n\le -M$ 的**后果**"，故左边的集合更大、概率更大。已在 [[21-习题与作业汇总解析]] 中补上这句解释。
 
 8. **第 53 页「$\sigma(X_1,X_2,\cdots,X_n)\perp\sigma(X_{n+1},\cdots,X_{n+j})$，注意到 $\sigma(X_{n+1},\cdots,X_{n+j})\uparrow$ 关于 $j$，$\Rightarrow\sigma(X_1,\cdots,X_n)\perp\bigcup_j\sigma(X_{n+1},\cdots,X_{n+j})$」。** 独立性对**并**封闭不是自动的：要先用 $\pi$-$\lambda$ 定理把"与每个 $B\in\bigcup_j\sigma(\cdots)$ 独立"提升为"与生成的 $\sigma$-代数独立"。讲义下一步写了"应用 Th 2.1.7"，方向对，但中间那步（并是 $\pi$-系）没写。已补。
 
