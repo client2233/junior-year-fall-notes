@@ -280,61 +280,7 @@ $$
 >
 > 另外注意「$E$ 有 Schauder 基」与「$E$ 与某个经典序列空间同构」是两回事；有基的空间类比同构类宽得多。
 
-### 2.3.6 练习
-
-1. 设 $e_k$ 是第 $k$ 个坐标为 $1$、其余为 $0$ 的纯量列。证明 $\{e_k:k=1,2,\dots\}$ 是 Banach 空间 $(c_0,\lVert\cdot\rVert_\infty)$ 的 Schauder 基。
-2. 设 $e_k$ 同上，$e=(1,1,\dots)$ 为全坐标 $1$ 的列。证明 $\{e_k:k=1,2,\dots\}\cup\{e\}$ 是 Banach 空间 $(c,\lVert\cdot\rVert_\infty)$ 的 Schauder 基。
-3. 设 $e_k$ 同上。证明 $1\le p<\infty$ 时 $\{e_k:k=1,2,\dots\}$ 是 Banach 空间 $(\ell^p,\lVert\cdot\rVert_p)$ 的 Schauder 基。
-4. Banach 空间 $(\ell^\infty,\lVert\cdot\rVert_\infty)$ 有 Schauder 基吗？
-5. Banach 空间 $(C[0,1],\lVert\cdot\rVert_\infty)$ 有 Schauder 基。提示：定义 $\varphi_0(x)=1$、$\varphi_1(x)=x$，并对 $n=2^k+i$（$i=1,2,\dots,2^k$，$k=1,2,\dots$）令
-
-   $$
-   \varphi_n(x)=\varphi_{2^k+i}(x)=\max\Bigl\{1-2^{k+1}\Bigl|x-\frac{2i-1}{2^{k+1}}\Bigr|,\ 0\Bigr\}.
-   $$
-
-   注意 $\varphi_{2^k+i}$ 在区间 $\bigl(\frac{i-1}{2^k},\frac{i}{2^k}\bigr)$ 外恒为 $0$。对 $f\in C[0,1]$，令 $a_0(f)=f(0)$、$a_1(f)=f(1)-f(0)$，并令
-
-   $$
-   a_n(f)=a_{2^k+i}(f)=f\Bigl(\frac{2i-1}{2^{k+1}}\Bigr)-\frac12\Bigl(f\Bigl(\frac{i-1}{2^k}\Bigr)+f\Bigl(\frac{i}{2^k}\Bigr)\Bigr).
-   $$
-
-   再令 $P_nf(x)=\sum_{j=0}^na_j(f)\varphi_j(x)$（$n=0,1,2,\dots$）。求证：
-   (i) 画出 $\varphi_n$（$n=0,\dots,8$）的图像；
-   (ii) $m\ne n$ 时 $a_m(\varphi_n)=0$，而 $a_n(\varphi_n)=1$；
-   (iii) 若 $n>m$ 则 $P_n\varphi_m=\varphi_m$、$P_m\varphi_n=0$；
-   (iv) $P_mP_n=P_{\min\{m,n\}}$；
-   (v) $P_0f(0)=f(0)$，且当 $x=0,1$ 或 $x=\frac{2i-1}{2^{r+1}}$（$2^r+i<n$）时 $P_nf(x)=f(x)$；
-   (vi) $P_nf$ 是分段线性函数，且在节点 $(0,f(0))$、$(1,f(1))$、$\bigl(\frac{2i-1}{2^{r+1}},f\bigl(\frac{2i-1}{2^{r+1}}\bigr)\bigr)$（$2^r+i<n$）上与 $f$ 相等；
-   (vii) 由 $f$ 在 $[0,1]$ 上的一致连续性证明 $P_nf\to f$ 于 $\lVert\cdot\rVert_\infty$，从而 $f(x)=\sum_{n=0}^\infty a_n(f)\varphi_n(x)$；
-   (viii) 反之，若 $\sum_{n=0}^\infty b_n\varphi_n$ 在 $C[0,1]$ 中一致收敛，则 $b_n=a_n(f)$ 对一切 $n$ 成立。
-
-> **补充（练习答案）**
->
-> **1、2、3 是同一件事。** 这三问只需说明「唯一性」，收敛性由范数的定义直接得到。
->
-> - **1.** 设 $x=(\xi_n)\in c_0$、$\varepsilon>0$，取 $N$ 使 $|\xi_n|<\varepsilon$（$n>N$）。令 $\alpha_n=\xi_n$，则 $x-\sum_{i=1}^n\alpha_ie_i$ 只剩尾巴，其 $\lVert\cdot\rVert_\infty<\varepsilon$。唯一性：若 $x=\sum\alpha_ie_i$ 且 $\alpha_n\ne0$，则第 $n$ 个坐标恒为 $\alpha_n\ne0$，与极限在第 $n$ 个坐标等于 $0$ 矛盾（坐标泛函连续）。
-> - **2.** 关键是 $c=c_0\oplus\mathbb Ke$，且 $\lVert\cdot\rVert_\infty$ 下 $\alpha_n=\xi_n-\xi_0$（$\xi_0=\lim\xi_n$）、$e$ 的系数 $=\xi_0$，故表示唯一。收敛性由 $\xi_n\to\xi_0$ 得到。
-> - **3.** 完全同 1；尾巴由 $\sum_{k>N}|\xi_k|^p\to0$ 控制。
-> - **4.** **没有。** 由定理 2.3.4，有 Schauder 基 $\Rightarrow$ 可分，而 $\ell^\infty$ 不可分（例 2.3.2(f)），故无基。
-> - **5.** 这就是 **Schauder 系**：把 $[0,1]$ 按二分点不断加密，$\varphi_{2^k+i}$ 是第 $i$ 个 $k$-级子区间 $\bigl(\frac{i-1}{2^k},\frac{i}{2^k}\bigr)$ 上的**帽函数**（峰高 $1$、峰值点 $\frac{2i-1}{2^{k+1}}$），$a_n(f)$ 度量 $f$ 在该峰值点相对两端点连线的偏差。逐条：
->
->   　**(i)** $\varphi_0\equiv1$、$\varphi_1(x)=x$；$\varphi_2,\varphi_3$ 是 $[0,\frac12]$、$[\frac12,1]$ 上的三角帽；$\varphi_4,\dots,\varphi_7$ 是四个四分之一区间上的三角帽；$\varphi_8$ 起是八分之一区间上的。
->
->   　**(ii)** 若 $m$ 与 $n$ 同级而 $m\ne n$：$\varphi_n$ 在该级的**所有**节点上取值 $0$（只有自己的峰值点非零），故 $a_m(\varphi_n)=0$。若 $\mathrm{lev}(m)>\mathrm{lev}(n)$：$\varphi_n$ 在更细的节点上仍为 $0$，同样得 $0$。若 $\mathrm{lev}(m)<\mathrm{lev}(n)$：$\varphi_n$ 的支撑区间 $\bigl(\frac{i-1}{2^k},\frac{i}{2^k}\bigr)$（$k=\mathrm{lev}(n)>m$）严格落在 $m$ 所在区间的**某一半内部**，而帽函数在支撑区间的两个端点取 $0$，故 $m$ 的三个节点（两端与中点）处 $\varphi_n$ 全为 $0$，$a_m(\varphi_n)=0-\frac{0+0}{2}=0$。（这里**不能**说「$\varphi_n$ 在 $m$ 区间上线性」—— 它是个帽子，中间有折点；真正用到的是「三点都取零」。）而 $a_n(\varphi_n)=1-\frac{0+0}{2}=1$（以及 $a_0(\varphi_0)=1$、$a_1(\varphi_1)=1-0=1$）。
->
->   　**(iii)** 由 (ii)，$P_n\varphi_m=\sum_{j\le n}a_j(\varphi_m)\varphi_j$ 只在 $j=m\le n$ 时留下 $\varphi_m$；$n>m$ 时故 $P_n\varphi_m=\varphi_m$，$m<n$ 时 $P_m\varphi_n=0$。
->
->   　**(iv)** 两边都作用在 $\varphi_i$ 上：$i\le\min$ 时都给 $\varphi_i$，$i>\min$ 时都由 (iii) 给 $0$；$\{\varphi_i\}$ 线性无关（各帽函数支撑区间互不包含、按层级严格缩小），故两算子相等。
->
->   　**(v)(vi)** 归纳可见 $P_nf$ 在每个 $k$-级子区间上是线性的，且在 $0,1$ 与已纳入的各峰值点上与 $f$ 相等 —— 它就是 $f$ 在「节点集」上的**分段线性插值**。理由：$a_n(f)\varphi_n$ 只在第 $n$ 个帽的支撑上非零，且在该支撑的两个端点取值 $0$、在峰值点取值 $a_n(f)$，正好把 $f$ 在该点的偏差补上。
->
->   　**(vii)** 设 $k$ 级子区间的长度为 $2^{-k}$。在该区间上 $f$ 与它的线性插值之差不超过 $2\omega_f(2^{-k})$（$\omega_f$ 是连续模），故 $\lVert P_nf-f\rVert_\infty\le2\omega_f\bigl(2^{-k(n)}\bigr)\to0$。于是 $f=\sum_na_n(f)\varphi_n$（按 $\lVert\cdot\rVert_\infty$ 收敛）。
->
->   　**(viii)** 若 $\sum b_n\varphi_n$ 一致收敛到 $f$，则每个 $a_m$ 是有限个点取值（在 $m\ge2$ 时是三点取值）的线性组合，因而在 $(C[0,1],\lVert\cdot\rVert_\infty)$ 上连续，可以逐项作用：$b_m=\sum_nb_na_m(\varphi_n)=a_m(f)$。故系数唯一。
->
->   　这条练习说明**可分性（例 2.3.2(c)）可以升级成「存在 Schauder 基」**，比抽象的稠密性结论强得多。
-
----
+> 本节练习题及解答已汇总至 [[22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）]]。
 
 ## 订正
 
@@ -342,6 +288,7 @@ $$
 2. **定理 2.3.4 中「$r_1,\dots,r_n\in\mathbb Q$」只在实空间成立。** $E$ 是复 Banach 空间时，可数稠密集应取有理**复**数的有限组合，即 $r_i\in\mathbb Q+i\mathbb Q$。本文已在证明中补出这一步。
 3. **例 2.3.2(b) 用「$c_0$ 是 $c$ 的子空间故可分」时缺一句理由。** 可分性确实被（任意）子集继承，但这一步不是「显然」：可数稠密集的点一般不在子空间里，须重新挑选。本文在 2.3.2(b) 后补了完整论证，并同时点明「不可分性不被子空间继承」这一反向事实。
 4. **定义 2.3.3 的「显然 Schauder 基必线性无关」略去了唯一性的用法。** 本文补出了完整的三行论证。
+5. **练习 5（Schauder 系）下标范围微误。** 原题写 $n=2^k+i$（$k=1,2,\dots$）会漏掉 $\varphi_2$（应从 $k=0$ 起），且节点条件应为 $2^r+i\le n$（原写 $<n$）；已在 [[22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）]] 中修正。
 
 ---
 

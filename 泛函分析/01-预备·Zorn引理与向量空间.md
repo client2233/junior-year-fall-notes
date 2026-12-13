@@ -135,49 +135,7 @@ $$
 
 > **证明思路（见附录定理 A.4.1）** 用 Zorn 引理：取一切线性无关子集之族，按包含偏序（见例 1.1.2、1.1.4 的定向上界构造），极大元即为 Hamel 基。这是 Zorn 引理在泛函分析中最典型的第一次应用。
 
-### 1.2.3 练习
-
-1. 设 $M$ 是 $X$ 的子空间，在 $X$ 上定义等价关系 $x\sim y\iff x-y\in M$。商空间 $X/M$ 是等价类 $[x]=\{x+m:m\in M\}$ 之集。验证按 $[x]+[y]=[x+y]$、$\lambda[x]=[\lambda x]$ 它成为 $\mathbb K$ 上的向量空间，且商映射 $Q:x\mapsto[x]$ 线性。
-2. 设 $Z$ 是 $X$ 的线性无关子集，证明 $X$ 有包含 $Z$ 的 Hamel 基。
-3. 在例 1.2.2 中，若 $\mathbb K=\mathbb R$，证明每个满足 $\int_0^1 f=0$ 的连续实值函数 $f$ 必在 $[0,1]$ 中某点取零值。
-
-### 1.2.4 练习答案
-
-**1.** 先说明运算与代表元无关：若 $x\sim x'$、$y\sim y'$，即 $x-x'\in M$、$y-y'\in M$，则
-
-$$
-(x+y)-(x'+y')=(x-x')+(y-y')\in M,\qquad \lambda x-\lambda x'=\lambda(x-x')\in M,
-$$
-
-故 $[x+y]$、$[\lambda x]$ 不依赖代表元的选取。再逐条验证向量空间公理，全部由 $X$ 中相应的公理取代表元读出，例如
-
-$$
-([x]+[y])+[z]=[x+y+z]=[x]+([y]+[z]).
-$$
-
-零元是 $[0]=M$，$[x]$ 的负元是 $[-x]$。商映射 $Q$ 的线性是定义的直接改写：$Q(x+y)=[x+y]=[x]+[y]$、$Q(\lambda x)=\lambda[x]$；且 $Q$ 满射、$\ker Q=M$。$\square$
-
-**2.** 令
-
-$$
-\mathcal P=\{Y\subseteq X:\ Z\subseteq Y,\ Y\ \text{线性无关}\},
-$$
-
-按包含排序。$\mathcal P\ne\varnothing$（$Z\in\mathcal P$）。任取链 $\{Y_\alpha\}$，其并 $Y=\bigcup_\alpha Y_\alpha$ 仍线性无关：任一有限子集 $\{v_1,\dots,v_n\}\subseteq Y$ 的每个 $v_i$ 各属于某个 $Y_{\alpha_i}$，而链是全序的，故存在 $\alpha$ 使全部 $v_i\in Y_\alpha$，由 $Y_\alpha$ 线性无关得 $\lambda_i=0$。于是 $Y$ 是链的上界，Zorn 引理给出极大元 $Y_0\supseteq Z$。
-
-若 $\operatorname{span}Y_0\ne X$，取 $x\in X\setminus\operatorname{span}Y_0$，则 $Y_0\cup\{x\}$ 线性无关：若有 $\lambda x+\sum\lambda_iy_i=0$ 且 $\lambda\ne0$，则 $x=-\lambda^{-1}\sum\lambda_iy_i\in\operatorname{span}Y_0$，矛盾；故 $\lambda=0$，再得各 $\lambda_i=0$。这与 $Y_0$ 的极大性矛盾。所以 $\operatorname{span}Y_0=X$，$Y_0$ 是含 $Z$ 的 Hamel 基。$\square$
-
-**3.** 反设 $f$ 在 $[0,1]$ 上处处不为零。$f$ 连续、$[0,1]$ 连通，故 $f([0,1])$ 是 $\mathbb R\setminus\{0\}$ 中的连通集，因而不含 $0$ 的区间只有 $(-\infty,0)$ 与 $(0,\infty)$ 两种可能：
-
-$$
-f>0\ \text{于}\ [0,1]\quad\text{或}\quad f<0\ \text{于}\ [0,1].
-$$
-
-两种情形都使 $\int_0^1f\ne0$（连续严格同号函数的积分严格同号），与 $\int_0^1f=0$ 矛盾。$\square$
-
-> **要点** 这条练习说明：实情形下 $\{f:\int_0^1f=0\}$ 中**没有**严格正（或严格负）的函数。它的用途在 2.1 节：若想在 $C[0,1]$ 上用 $\lVert f\rVert=\lvert\int_0^1f\rvert$ 定义范数，正定性会失败 —— 一切零积分的连续函数都被「看成 $0$」，而它们非零。要救只能取商空间 $C[0,1]/\ker(\int)$。
-
----
+> 本节练习题及解答已汇总至 [[22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）]]。
 
 ## 订正
 
