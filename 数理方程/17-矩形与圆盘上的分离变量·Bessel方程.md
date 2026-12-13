@@ -53,7 +53,7 @@ $$
 
 ## 17.2 圆盘：极坐标下的分离变量
 
-设 $B_1\subseteq\mathbb R^2$ 为单位圆盘，$(r,\theta)$ 为极坐标。由 [[12-习题课]] §12.1.2，极坐标下的 Laplace 算子是
+设 $B_1\subseteq\mathbb R^2$ 为单位圆盘，$(r,\theta)$ 为极坐标。由 [[38-第一至第五次作业汇总与解析]] §12.1.2，极坐标下的 Laplace 算子是
 
 $$
 \Delta u=u_{rr}+\frac1ru_r+\frac{1}{r^2}u_{\theta\theta}.
