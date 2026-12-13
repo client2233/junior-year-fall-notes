@@ -34,8 +34,13 @@
 
 ### 5.2.2 FASTA 的四个步骤（**必背**）
 
-$$1.\;\text{找出共同的 k-tuple（查找表）} \;\to\; 2.\;\text{给对角线打分（PAM），保留最好的 10 条}$$
-$$3.\;\text{连接高分对角线} \;\to\; 4.\;\text{用 DP 精化比对}$$
+$$
+1.\;\text{找出共同的 k-tuple（查找表）} \;\to\; 2.\;\text{给对角线打分（PAM），保留最好的 10 条}
+$$
+
+$$
+3.\;\text{连接高分对角线} \;\to\; 4.\;\text{用 DP 精化比对}
+$$
 
 | 步骤 | 做什么 | 为什么 |
 |---|---|---|
@@ -173,7 +178,9 @@ T[4] = 17  →  M[17] = 12  →  M[12] = 8  →  M[8] = 2  →  M[2] = 0  (结�
 
 > **定义：** 得分为 $S$ 的比对的 E 值，是指在**两条随机序列**（长度与字母组成相同）中，**期望能找到的、得分 $\ge S$ 的比对条数**。
 
-$$\boxed{\;E = Kmn\,e^{-\lambda S}\;}$$
+$$
+\boxed{\;E = Kmn\,e^{-\lambda S}\;}
+$$
 
 > 这个公式是**近似**结果，**精确解至今仍是公开问题**。
 
@@ -193,7 +200,10 @@ $$\boxed{\;E = Kmn\,e^{-\lambda S}\;}$$
 ### 5.4.3 背后的概率模型：Poisson 分布
 
 若某事件发生的**期望次数为 $\lambda$**，那么恰好发生 $k$ 次的概率为
-$$p(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
+
+$$
+p(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}
+$$
 
 ### 5.4.4 E 值与 P 值的定义与关系（**易混，重点**）
 
@@ -204,7 +214,9 @@ $$p(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
 - 得到 **0** 条：$e^{-E(S)}$
 - 至少得到 **1** 条：$\boxed{1 - e^{-E(S)}}$
 
-$$\boxed{\;P\text{-value} = 1 - e^{-E}\;\xrightarrow[\;E \text{ 很小时}\;]{}\; P \approx E\;}$$
+$$
+\boxed{\;P\text{-value} = 1 - e^{-E}\;\xrightarrow[\;E \text{ 很小时}\;]{}\; P \approx E\;}
+$$
 
 | | **E 值** | **P 值** |
 |---|---|---|
@@ -230,11 +242,16 @@ SNF1_YEAST:  Score = 111 (bit score)     E 值 = 2e-25
 **（一）为什么有 R = 277 和 Score = 111 两个数**
 - $R = 277$ 是**原始得分 (raw score)** —— 由打分矩阵逐列累加得到，**依赖于矩阵与罚分的具体取值**，不能跨程序比较。
 - $S = 111$ 是**比特得分 (bit score)**，把 raw score 归一化成与具体打分系统无关的尺度：
-$$S_{\text{bit}} = \frac{\lambda R - \ln K}{\ln 2} = \frac{0.267 \times 277 - \ln 0.0410}{\ln 2} = \frac{73.96 + 3.194}{0.6931} \approx 111.3 \;\Rightarrow\; \mathbf{111}$$
+
+$$
+S_{\text{bit}} = \frac{\lambda R - \ln K}{\ln 2} = \frac{0.267 \times 277 - \ln 0.0410}{\ln 2} = \frac{73.96 + 3.194}{0.6931} \approx 111.3 \;\Rightarrow\; \mathbf{111}
+$$
 
 **（二）计算 E 值**
 
-$$E = Kmn\,e^{-\lambda R} = 0.0410 \times 208 \times 2{,}657{,}097 \times e^{-0.267\times 277}$$
+$$
+E = Kmn\,e^{-\lambda R} = 0.0410 \times 208 \times 2{,}657{,}097 \times e^{-0.267\times 277}
+$$
 
 分步：
 - $Kmn = 0.0410 \times 208 \times 2{,}657{,}097 \approx 2.27\times 10^{7}$
@@ -244,7 +261,10 @@ $$E = Kmn\,e^{-\lambda R} = 0.0410 \times 208 \times 2{,}657{,}097 \times e^{-0.
   （与课件给出的 $2e-25$ 一致，差异来自比特得分取整）
 
 **等价写法**（更贴近 NCBI 的输出）：
-$$E \approx mn \cdot 2^{-S_{\text{bit}}} = 208 \times 2{,}657{,}097 \times 2^{-111} \approx 5.53\times10^{8} \times 3.85\times10^{-34} \approx \mathbf{2.1\times10^{-25}}$$
+
+$$
+E \approx mn \cdot 2^{-S_{\text{bit}}} = 208 \times 2{,}657{,}097 \times 2^{-111} \approx 5.53\times10^{8} \times 3.85\times10^{-34} \approx \mathbf{2.1\times10^{-25}}
+$$
 
 **（三）这个 E 值的意义（答题模板）**
 
@@ -318,18 +338,7 @@ $$E \approx mn \cdot 2^{-S_{\text{bit}}} = 208 \times 2{,}657{,}097 \times 2^{-1
 
 ---
 
-## 5.8 本章自测
-
-1. FASTA 的四步分别是什么？哪一步真正用到了动态规划？
-2. Dumas-Ninio 查找表的 T 表和 M 表分别存什么？为什么它能做到 $O(2N)$？它最大的缺陷是什么？
-3. 对序列 `ACGTACGT`，取 k=2，写出 code 序列、$T$ 与 $M$ 表。
-4. BLAST 的两步是什么？为什么延伸阶段"不考虑插入缺失"？这样做会漏掉什么？
-5. blastn / blastp / PSI-BLAST / PHI-BLAST 的区别分别是什么？课件用 PHI-BLAST 干了什么？
-6. 写出 E 值 的定义式，逐个解释 $K,\lambda,m,n,S$ 的含义。
-7. 一个比对 Score = 200，$Kmn = 10^7$，$\lambda = 0.3$，求 E 值 与 P 值，并判断是否显著。
-8. 为什么"低 E 值"说明结果可靠？E 值 与 P 值 的区别是什么？
-9. 直系同源与旁系同源的定义与判定方法？为什么区分它们对功能注释很重要？
-10. 为什么启发式算法会"漏掉"一些真实的同源关系？这对远缘同源搜索提出了什么要求？
+> 本章自测题及参考答案已汇总至 [[14-习题、作业与自测汇总解析]]。
 
 ---
 

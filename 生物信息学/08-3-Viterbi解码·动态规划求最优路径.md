@@ -24,7 +24,9 @@ $$
 \delta_t(i)=\max_{i_1,\dots,i_{t-1}}P\bigl(i_1,\dots,i_{t-1},\,i_t=S_i,\,o_1,\dots,o_t\mid\lambda\bigr)
 $$
 
-$$\psi_t(i)=\arg\max_{1\le j\le N}\bigl[\delta_{t-1}(j)\,a_{ji}\bigr]$$
+$$
+\psi_t(i)=\arg\max_{1\le j\le N}\bigl[\delta_{t-1}(j)\,a_{ji}\bigr]
+$$
 
 $\psi$ 是**回溯指针**（backpointer）：记下「$\delta_t(i)$ 这个最大值是从上一时刻的哪个状态来的」。没有 $\psi$ 就只能得到 $P^*$，得不到路径。
 

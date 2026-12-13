@@ -67,7 +67,9 @@ MNIFEMLRIDEG-------LRLKIYKDTEGYYTIGIGHLLTKSPSLNAAAKSELDKAIGRNTNGVITKDEAEKLFNQDVD
 
 ### 3.4.1 比对得分的一般形式
 
-$$S = \sum_{i=1}^{N_{ali}} M(A_i, B_i) \;-\; \text{GapPenalty}$$
+$$
+S = \sum_{i=1}^{N_{ali}} M(A_i, B_i) \;-\; \text{GapPenalty}
+$$
 
 其中
 - $N_{ali}$：比对上（成对）的残基数
@@ -76,7 +78,9 @@ $$S = \sum_{i=1}^{N_{ali}} M(A_i, B_i) \;-\; \text{GapPenalty}$$
 
 ### 3.4.2 最简单的打分矩阵 —— 单位矩阵，以及它为什么不行
 
-$$M = \begin{pmatrix}1&0&\cdots&0\\0&1&&\vdots\\\vdots&&\ddots&0\\0&\cdots&0&1\end{pmatrix}_{20\times20}$$
+$$
+M = \begin{pmatrix}1&0&\cdots&0\\0&1&&\vdots\\\vdots&&\ddots&0\\0&\cdots&0&1\end{pmatrix}_{20\times20}
+$$
 
 > **问题：** 如果采用这个最简单的方案，会出什么问题？
 > **答案：** **所有由进化突变带来的相似性都被忽略了。**
@@ -124,18 +128,25 @@ $$M = \begin{pmatrix}1&0&\cdots&0\\0&1&&\vdots\\\vdots&&\ddots&0\\0&\cdots&0&1\e
 
 #### **Step 3：计算氨基酸之间的突变概率 $M_{ij}$ 并归一化**
 
-$$M_{ij} \;(j \to i) = \frac{m_j \cdot A_{ij}}{\sum_{k} A_{kj}} \cdot \frac{1}{\sum_{i} \left( \frac{m_j A_{ij}}{\sum_k A_{kj}} \right)} \times 10000$$
+$$
+M_{ij} \;(j \to i) = \frac{m_j \cdot A_{ij}}{\sum_{k} A_{kj}} \cdot \frac{1}{\sum_{i} \left( \frac{m_j A_{ij}}{\sum_k A_{kj}} \right)} \times 10000
+$$
 
 其中 $m_j$ 为氨基酸 $j$ 的相对突变性，$A_{ij}$ 为 Step 1 的计数。得
 
-$$M_{PAM1} = \begin{pmatrix} 0.9867 & \cdots \\ \vdots & \ddots \end{pmatrix}$$
+$$
+M_{PAM1} = \begin{pmatrix} 0.9867 & \cdots \\ \vdots & \ddots \end{pmatrix}
+$$
+
 （课件中数值乘 10000 显示，如 **9867 = 98.67%**：在一个进化区间内，Ala 仍是 Ala 的概率为 98.67%。）
 
 > ⚠️ **$M_{ij}$ 是不对称的**（Asymmetric）—— 因为 $m_j \ne m_i$，从 $j$ 突变到 $i$ 与从 $i$ 突变到 $j$ 的原始概率不同。
 
 ### 3.5.3 从 PAM1 外推到 PAM2、PAM100、PAM250
 
-$$M_{PAMn} = (M_{PAM1})^{n}$$
+$$
+M_{PAMn} = (M_{PAM1})^{n}
+$$
 
 - **PAM1**：所有氨基酸平均有 **1%** 发生了变化。
 - **PAM250**：表示一种**进化距离**，数字越大进化距离越远。
@@ -146,7 +157,9 @@ $$M_{PAMn} = (M_{PAM1})^{n}$$
 
 从 $M_{PAM250}$ 到实际的比对打分矩阵，需要回答：**出现这一对氨基酸，是否比随机碰巧对上更常见？**
 
-$$\boxed{\;S_{ij} = \log\frac{q_{ij}}{e_{ij}} = \log\frac{M_{ij}}{p_i p_j}\;}$$
+$$
+\boxed{\;S_{ij} = \log\frac{q_{ij}}{e_{ij}} = \log\frac{M_{ij}}{p_i p_j}\;}
+$$
 
 - $p_i$：氨基酸 $i$ 的背景频率（即该氨基酸在序列中出现的概率）
 - $q_{ij}$：观测到的 $i$–$j$ 同时出现的概率
@@ -195,7 +208,11 @@ $$\boxed{\;S_{ij} = \log\frac{q_{ij}}{e_{ij}} = \log\frac{M_{ij}}{p_i p_j}\;}$$
 > 课件原例即列出 `DD，DA，DG，DD，DD / DA，DG，DD，DD / AG，AD，AD / GD，GD / DD`，并注明："DD 对 6 个、DA 对 4 个、DG 对 4 个、AG 对 1 个，本列总对数 6×5/2 = 15"。
 
 #### **Step 2：计算观测出现概率 $q_{ij}$**
-$$q_{ij} = \frac{f_{ij}}{\sum_{i \le j} f_{ij}}$$
+
+$$
+q_{ij} = \frac{f_{ij}}{\sum_{i \le j} f_{ij}}
+$$
+
 （这里与 PAM 不同：**不是从近缘外推，而是直接由计数归一化**。）
 
 #### **Step 3：计算期望出现概率 $e_{ij}$**
@@ -205,7 +222,10 @@ $$q_{ij} = \frac{f_{ij}}{\sum_{i \le j} f_{ij}}$$
 > 注意 $i \ne j$ 时的系数 **2**（两种顺序 i–j 与 j–i 都算），这个 2 经常被漏掉。
 
 #### **Step 4：计算 log-odds 打分矩阵 $S_{ij}$**
-$$S_{ij} = \log_2\frac{q_{ij}}{e_{ij}} = 2\log_2\frac{q_{ij}}{e_{ij}} \quad \text{(半比特 / half-bit 尺度)}$$
+
+$$
+S_{ij} = \log_2\frac{q_{ij}}{e_{ij}} = 2\log_2\frac{q_{ij}}{e_{ij}} \quad \text{(半比特 / half-bit 尺度)}
+$$
 
 **读法（必考）**：
 - $S_{ij} > 0$：该替换出现概率**高于**随机期望
@@ -237,7 +257,9 @@ SLEWMVNWAMVNWAAVV-------DDFYQELFKAHPEYQNKFGFFKAHPEYQNKFGFKGVALG
                  ↑↑↑↑↑↑↑ gap extension（后续空位）
 ```
 
-$$w(k) = a + b(k-1)$$
+$$
+w(k) = a + b(k-1)
+$$
 
 | 符号 | 含义 |
 |---|---|
@@ -278,10 +300,16 @@ $$w(k) = a + b(k-1)$$
 
 ### 3.8.2 迭代公式（**必须默写**）
 
-$$\boxed{\;F(i,j) = \max\begin{cases} F(i-1,\,j-1) + s(x_i,\,y_j) & \text{(对角线：}x_i \text{ 与 } y_j \text{ 配对)}\\ F(i-1,\,j) + g & \text{(上方向：}x_i \text{ 对空位)}\\ F(i,\,j-1) + g & \text{(左方向：}y_j \text{ 对空位)}\end{cases}\;}$$
+$$
+\boxed{\;F(i,j) = \max\begin{cases} F(i-1,\,j-1) + s(x_i,\,y_j) & \text{(对角线：}x_i \text{ 与 } y_j \text{ 配对)}\\ F(i-1,\,j) + g & \text{(上方向：}x_i \text{ 对空位)}\\ F(i,\,j-1) + g & \text{(左方向：}y_j \text{ 对空位)}\end{cases}\;}
+$$
 
 **初始化（NW 的特征）**：
-$$F(i,0) = i \cdot g,\qquad F(0,j) = j \cdot g,\qquad F(0,0) = 0$$
+
+$$
+F(i,0) = i \cdot g,\qquad F(0,j) = j \cdot g,\qquad F(0,0) = 0
+$$
+
 （即第一行、第一列是 0, g, 2g, 3g, … 的等差递减 —— **这是 NW 与 SW 最大的外观差别**）
 
 ### 3.8.3 算法的两个步骤
@@ -352,59 +380,9 @@ y: ACTG-ATTCA        y: ACTG-ATTCA
 
 ---
 
-## 3.10 作业题完整解答（**高频原题**）
+> 本节作业题（`GAATTCAGTTA` vs `GGATCGA` 完整矩阵与多解分析）已汇总至 [[14-习题、作业与自测汇总解析]]。
 
-> **题目（课件 75 页）**
-> $x$: `GAATTCAGTTA`，$y$: `GGATCGA`
-> 打分：$s(x_i,y_j)=2$（相同）、$-1$（不同）；空位罚分 $g=-2$，extension = opening。
-> 要求：按全局比对算法，列出打分矩阵、回溯路径、比对结果。
-
-### 打分矩阵 $F$（已用程序复算）
-
-|  | — | G | G | A | T | C | G | A |
-|---|---|---|---|---|---|---|---|---|
-| **—** | 0 | −2 | −4 | −6 | −8 | −10 | −12 | −14 |
-| **G** | −2 | 2 | 0 | −2 | −4 | −6 | −8 | −10 |
-| **A** | −4 | 0 | 1 | **2** | 0 | −2 | −4 | −6 |
-| **A** | −6 | −2 | −1 | **3** | 1 | −1 | −3 | −2 |
-| **T** | −8 | −4 | −3 | 1 | **5** | 3 | 1 | −1 |
-| **T** | −10 | −6 | −5 | −1 | 3 | **4** | 2 | 0 |
-| **C** | −12 | −8 | −7 | −3 | 1 | **5** | 3 | 1 |
-| **A** | −14 | −10 | −9 | −5 | −1 | 3 | **4** | 5 |
-| **G** | −16 | −12 | −8 | −7 | −3 | 1 | **5** | 3 |
-| **T** | −18 | −14 | −10 | −9 | −5 | −1 | 3 | **4** |
-| **T** | −20 | −16 | −12 | −11 | −7 | −3 | 1 | 2 |
-| **A** | −22 | −18 | −14 | −10 | −9 | −5 | −1 | **3** |
-
-### 结果
-
-$$\text{最优得分} \; F(11,7) = \mathbf{3}$$
-
-```
-x: GAATTCAGTTA
-y: GGA-TC-G--A
-```
-
-逐列核对（$s=2/-1$，$g=-2$）：
-
-| 列 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| x | G | A | A | T | T | C | A | G | T | T | A |
-| y | G | G | A | − | T | C | − | G | − | − | A |
-| 得分 | +2 | −1 | +2 | −2 | +2 | +2 | −2 | +2 | −2 | −2 | +2 |
-
-合计：相同 6 对 = **+12**，不同 1 对 = **−1**，空位 4 列 = **−8** → $12-1-8=\mathbf{3}$ ✓
-
-**另有一条等优比对**（同样得分 3）：
-```
-x: GAATTCAGTTA
-y: GGAT-C-G--A
-```
-（相邻空位位置互换，得分不变 —— 这是"等优比对"的典型来源。）
-
-> 答题规范：**画出完整矩阵 + 标出回溯箭头/路径 + 写出对齐后的两行序列 + 给出总分**，四样都要有。
-
----
+![[fig-03-1-Needleman-Wunsch与Smith-Waterman对比.png]]
 
 ## 3.11 补充探索：Dot Matrix（点阵法）
 
@@ -424,15 +402,7 @@ y: GGAT-C-G--A
 
 ---
 
-## 3.12 本章自测
-
-1. 写出 NW 的递推式与初始化条件。为什么第一行第一列是 $0,g,2g,3g,\dots$？
-2. 为什么必须把打分矩阵写成 **log-odds** 形式？不用 log 会有什么问题？
-3. PAM 构造的三步分别是什么？$M_{PAM250}$ 与 $M_{PAM1}$ 是什么关系？
-4. BLOSUM 的 Step 3 中，$i \ne j$ 时为什么 $e_{ij} = 2p_ip_j$？
-5. 给定 $x=\text{GATTACA}$，$y=\text{GCATGCU}$，$s=1/-1$，$g=-1$，手算 NW 矩阵与结果。
-6. 空位罚分 $a$ 大 $b$ 小，与 $a$ 小 $b$ 大，分别适合什么生物学情形？
-7. 为什么说"最优比对可能不唯一"？这时程序如何给出答案？
+> 本章自测题及参考答案已汇总至 [[14-习题、作业与自测汇总解析]]。
 
 ---
 
