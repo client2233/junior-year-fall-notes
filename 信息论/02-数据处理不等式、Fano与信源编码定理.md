@@ -1,6 +1,6 @@
 # 数据处理不等式、Fano 与信源编码定理
 
-> 系列：[[01-熵、相对熵与互信息]]
+> 系列：[[01-熵、相对熵与互信息]] · [[03-变长码、Kraft不等式与第一编码定理]]
 > 本篇按课堂手写稿（3 页）整理，编号自编。记法与 [[01-熵、相对熵与互信息]] 一致：随机变量大写、分布小写、散度双竖线写 $\lVert$。
 
 ## 1 马氏链
@@ -49,13 +49,13 @@ $$
 
 **证明** 只用一个手段：把正向乘积按指标集切段，再对不要的变量求和。
 
-记 $m_j=\max A_j$（按序不交保证 $m_1<\cdots<m_k$），并约定 $m_0=0$。把正向分解的因子按右端点分段，第 $j$ 段取
+记 $m_j=\max A_j$（按序不交保证 $m_1<\cdots<m_k$），并约定 $m_0=0$。把正向分解的因子下标按右端点分段，第 $j$ 段的下标集合取
 
 $$
-\mathcal F_j=\big\{p(x_i\mid x_{i-1}):m_{j-1}<i\le m_j\big\},
+\mathcal F_j=\big\{i\in\{1,\dots,n\}:m_{j-1}<i\le m_j\big\},
 $$
 
-其中 $i=1$ 的因子写成 $p(x_1\mid x_0)=p(x_1)$。每条因子只连接相邻两个下标，故第 $j$ 段涉及的变量全部落在 $[m_{j-1},m_j]$ 内，与更左、更右的段都不相交。
+其中 $i=1$ 的因子约定写成 $p(x_1\mid x_0)=p(x_1)$。每条因子只连接相邻两个下标，故第 $j$ 段涉及的变量全部落在 $[m_{j-1},m_j]$ 内，与更左、更右的段都不相交。
 
 对第 $j$ 段中不属于 $A_j$ 的变量求和（左端点 $x_{m_{j-1}}$ 保留，它是上一段的末位），得
 
@@ -329,6 +329,8 @@ $$
 
 第 4 条：取 $n$ 大使 $P(A)>1-\varepsilon$，则 $1-\varepsilon<P(A)\le\lvert A\rvert\cdot2^{-n(H-\varepsilon)}$，即 $\lvert A\rvert>(1-\varepsilon)2^{n(H-\varepsilon)}$。$\square$
 
+![[fig-02-1-典型集与信源编码.png]]
+
 > **要点** 1° 与 3°、4° 合起来说的是：**典型集里每个序列概率差不多，一共又只有约 $2^{nH(X)}$ 个**。所以「有效字母表」的大小是 $2^{nH(X)}$ 而不是 $\lvert\mathscr X\rvert^n$ —— 熵在这里第一次显出「数个数」的意义，而不只是「不确定度」。
 > **补充（为什么 4° 需要 $n$ 充分大而 3° 不需要）** 3° 只用「概率之和不超过 1」，对每个 $n$ 都成立；4° 需要「典型集的概率接近 1」，那是 $n\to\infty$ 的结论。考试里区分这两条的时间依赖性能省掉很多无谓的常数纠缠。
 
@@ -376,13 +378,13 @@ $$
 P_e^{(n)}(c)\le P\big(\mathscr X^n\setminus A_\varepsilon^{(n)}\big)<\varepsilon,
 $$
 
-而
+而对充分大的 $n$ 有 $2^{n(H+\varepsilon)}\ge 2$，故 $M=\lceil 2^{n(H+\varepsilon)}\rceil+1\le 2^{n(H+\varepsilon)}+2\le 2\cdot 2^{n(H+\varepsilon)}$，从而
 
 $$
-R(c)=\frac{\log_2 M}{n}\le\frac{n(H+\varepsilon)+\log_2(1+2^{-n(H+\varepsilon)})+1}{n}\le H(X)+2\varepsilon
+R(c)=\frac{\log_2 M}{n}\le\frac{n(H+\varepsilon)+1}{n}=H(X)+\varepsilon+\frac1n\le H(X)+2\varepsilon .
 $$
 
-（最后一个不等号对充分大的 $n$）。所以 $H(X)$ 可达。
+所以 $H(X)$ 可达。
 
 **（二）逆定理。** 设有一列块长 $n\to\infty$ 的编码器 $c_n$，其错误率 $P_e^{(n)}(c_n)\to0$。则
 

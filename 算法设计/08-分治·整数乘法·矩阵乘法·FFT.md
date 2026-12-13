@@ -12,14 +12,12 @@
 记
 
 $$
-
 x=2^{n/2}\cdot x_1+x_0,\qquad y=2^{n/2}\cdot y_1+y_0
 $$
 
 则
 
 $$
-
 \begin{aligned}
 xy&=2^{n}\cdot x_1y_1+2^{n/2}\cdot(x_1y_0+x_0y_1)+x_0y_0
 \end{aligned}
@@ -28,7 +26,6 @@ $$
 这是 **4 次** $n/2$ 位乘法，对应
 
 $$
-
 T(n)=4T(n/2)+\Theta(n)\ \Rightarrow\ T(n)=\Theta(n^2)
 $$
 
@@ -39,14 +36,12 @@ $$
 注意到
 
 $$
-
 (x_1+x_0)(y_1+y_0)=x_1y_1+x_1y_0+x_0y_1+x_0y_0
 $$
 
 正好是上面四个乘积之和。于是
 
 $$
-
 xy=2^n\cdot x_1y_1+2^{n/2}\cdot\Big(\underbrace{(x_1+x_0)(y_1+y_0)}_{B}-\underbrace{x_1y_1}_{A}-\underbrace{x_0y_0}_{C}\Big)+x_0y_0
 $$
 
@@ -67,12 +62,10 @@ Recursive-Multiply(x, y):
 **证明**：
 
 $$
-
 T(n)\le T(\lfloor n/2\rfloor)+T(\lceil n/2\rceil)+T(1+\lceil n/2\rceil)+O(n)
 $$
 
 $$
-
 \Rightarrow\ T(n)=O(n^{\log_2 3})=O(n^{1.585})
 $$
 
@@ -85,7 +78,6 @@ $$
 **问题**：给定两个 $n\times n$ 矩阵 $A,B$，求 $C=AB$。
 
 $$
-
 c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}
 $$
 
@@ -96,7 +88,6 @@ $$
 先把 $A,B$ 分成 $\frac n2\times\frac n2$ 的小块：
 
 $$
-
 \begin{bmatrix}C_{11}&C_{12}\\C_{21}&C_{22}\end{bmatrix}
 =
 \begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}
@@ -105,7 +96,6 @@ $$
 $$
 
 $$
-
 \begin{aligned}
 C_{11}&=A_{11}B_{11}+A_{12}B_{21}\\
 C_{12}&=A_{11}B_{12}+A_{12}B_{22}\\
@@ -117,7 +107,6 @@ $$
 分别递归计算 **8** 块 $\frac n2\times\frac n2$ 矩阵乘积；组合时把结果通过 **4** 次矩阵加法组合产生。
 
 $$
-
 T(n)=8T(n/2)+\Theta(n^2)\ \Rightarrow\ T(n)=\Theta(n^3)
 $$
 
@@ -138,7 +127,6 @@ $$
 7 个乘积（每个都只需要 1 次矩阵乘法）：
 
 $$
-
 \begin{aligned}
 P_1&=A_{11}\times(B_{12}-B_{22})\\
 P_2&=(A_{11}+A_{12})\times B_{22}\\
@@ -153,7 +141,6 @@ $$
 4 个结果块：
 
 $$
-
 \begin{aligned}
 C_{11}&=P_5+P_4-P_2+P_6\\
 C_{12}&=P_1+P_2\\
@@ -163,7 +150,6 @@ C_{22}&=P_5+P_1-P_3-P_7
 $$
 
 $$
-
 \text{7 次乘法},\qquad 18=10+8 \text{ 次加减法}
 $$
 
@@ -179,7 +165,6 @@ $$
 > 4. **组合**：7 个矩阵乘积通过 **8 次矩阵的加减法**生成需要的四个矩阵乘积。
 
 $$
-
 T(n)=7T(n/2)+\Theta(n^2)\ \Rightarrow\ T(n)=\Theta(n^{\log_2 7})=O(n^{2.81})
 $$
 
@@ -222,7 +207,6 @@ signal processing、speech recognition、data compression、image processing；D
 **系数表示法**：
 
 $$
-
 A(x)=a_0+a_1x+a_2x^2+\cdots+a_{n-1}x^{n-1},\qquad B(x)=b_0+b_1x+\cdots+b_{n-1}x^{n-1}
 $$
 
@@ -239,7 +223,6 @@ $$
 > **推论**　$n-1$ 次多项式 $A(x)$ 能够被 $n$ 个不同的 $x$ 处的函数值唯一确定。
 
 $$
-
 A(x):\ (x_0,y_0),(x_1,y_1),\dots,(x_{n-1},y_{n-1}),\qquad y_j=A(x_j)
 $$
 
@@ -252,7 +235,6 @@ $$
 ### 两种表示之间的转换
 
 $$
-
 \underbrace{a_0,a_1,\dots,a_{n-1}}_{\text{系数表达}}
 \ \xrightarrow{\ \text{求值/evaluation}\ }\
 \underbrace{(x_0,y_0),\dots,(x_{n-1},y_{n-1})}_{\text{点值表达}}
@@ -261,7 +243,6 @@ $$
 **系数表达 → 点值表达**：给定 $a_0+a_1x+\cdots+a_{n-1}x^{n-1}$，求它在 $n$ 个不同点 $x_0,\dots,x_{n-1}$ 处的值。
 
 $$
-
 \begin{bmatrix}y_0\\y_1\\\vdots\\y_{n-1}\end{bmatrix}
 =
 \begin{bmatrix}
@@ -284,24 +265,20 @@ $O(n^2)$ for matrix-vector multiply；**Vandermonde 矩阵可逆当且仅当 $x_
 **想法**：把多项式表达分成奇偶部分。
 
 $$
-
 A(x)=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4+a_5x^5+a_6x^6+a_7x^7
 $$
 
 $$
-
 A_{even}(x)=a_0+a_2x+a_4x^2+a_6x^3,\qquad A_{odd}(x)=a_1+a_3x+a_5x^2+a_7x^3
 $$
 
 $$
-
 A(x)=A_{even}(x^2)+x\,A_{odd}(x^2),\qquad A(-x)=A_{even}(x^2)-x\,A_{odd}(x^2)
 $$
 
 **尝试 1**：考虑特殊点值 $x=\pm1$：
 
 $$
-
 A(1)=A_{even}(1)+1\cdot A_{odd}(1),\qquad A(-1)=A_{even}(1)-1\cdot A_{odd}(1)
 $$
 
@@ -310,7 +287,6 @@ $$
 **尝试 2**：考虑特殊点值 $x=\pm1,\pm i$：
 
 $$
-
 \begin{aligned}
 A(1)&=A_{even}(1)+1\cdot A_{odd}(1), & A(-1)&=A_{even}(1)-1\cdot A_{odd}(1)\\
 A(i)&=A_{even}(-1)+i\cdot A_{odd}(-1), & A(-i)&=A_{even}(-1)-i\cdot A_{odd}(-1)
@@ -322,7 +298,6 @@ $$
 **关键之处**：选择
 
 $$
-
 x=\omega^0,\omega^1,\dots,\omega^{n-1}
 $$
 
@@ -335,14 +310,12 @@ $$
 > $n$ 次单位根可以表示为 $\omega^0,\omega^1,\dots,\omega^{n-1}$，其中
 
 $$
-
 \omega=e^{2\pi i/n}
 $$
 
 > 如果 $n$ 是偶数，那么 $n/2$ 次单位根可以表示为 $\nu^0,\nu^1,\dots,\nu^{n/2-1}$，其中
 
 $$
-
 \nu=e^{4\pi i/n}=\omega^2
 $$
 
@@ -351,7 +324,6 @@ $$
 目标：求 $A(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1}$ 在 $n$ 次单位根 $\omega^0,\omega^1,\dots,\omega^{n-1}$ 处的值。
 
 $$
-
 \begin{bmatrix}y_0\\y_1\\y_2\\y_3\\\vdots\\y_{n-1}\end{bmatrix}
 =
 \begin{bmatrix}
@@ -372,12 +344,10 @@ $$
 分治策略：把多项式分成偶数部分和奇数部分：
 
 $$
-
 A_{odd}(x)=a_1+a_3x+a_5x^2+\cdots+a_{n-1}x^{(n-2)/2}
 $$
 
 $$
-
 A(x)=A_{even}(x^2)+x\,A_{odd}(x^2)
 $$
 
@@ -386,19 +356,16 @@ $$
 **组合**（对 $0\le k<n/2$）：
 
 $$
-
 A(\omega^k)=A_{even}(\nu^k)+\omega^k A_{odd}(\nu^k)
 $$
 
 $$
-
 A(\omega^{k+n/2})=A_{even}(\nu^k)-\omega^k A_{odd}(\nu^k)
 $$
 
 依据是
 
 $$
-
 \omega^{k+n/2}=-\omega^k,\qquad \nu^k=(\omega^k)^2=(\omega^{k+n/2})^2
 $$
 
@@ -407,7 +374,6 @@ $$
 **运行时间**：
 
 $$
-
 T(2n)=2T(n)+O(n)\ \Rightarrow\ T(n)=O(n\log n)
 $$
 
@@ -418,14 +384,12 @@ $$
 **目标**：给定 $n-1$ 次多项式在 $n$ 个点 $\omega^0,\omega^1,\dots,\omega^{n-1}$ 处的点值 $y_0,\dots,y_{n-1}$，给出满足条件的唯一的系数 $a_0,\dots,a_{n-1}$。
 
 $$
-
 \mathbf{a}=F_n^{-1}\mathbf{y}
 $$
 
 > **求和引理**　设 $\omega$ 是 $n$ 次单位根的生成元，那么
 
 $$
-
 \sum_{j=0}^{n-1}\omega^{kj}=
 \begin{cases}
 n, & \text{if } k\equiv 0 \bmod n\\
@@ -438,7 +402,6 @@ $$
 **证明**：
 
 $$
-
 (F_nG_n)_{k,k'}=\frac1n\sum_{j=0}^{n-1}\omega^{kj}\omega^{-jk'}
 =\frac1n\sum_{j=0}^{n-1}\omega^{(k-k')j}=
 \begin{cases}1,& k=k'\\ 0,& \text{otherwise}\end{cases}
@@ -449,7 +412,6 @@ $$
 > **定理**　IFFT 算法能够在 $O(n\log n)$ 步骤内，根据 $n$ 次单位根的值，计算出 $n-1$ 次多项式的系数（$n$ 是 2 的整数次幂）。
 
 $$
-
 \underbrace{a_0,a_1,\dots,a_{n-1}}_{\text{系数表达}}
 \ \xleftarrow{\ O(n\log n)\ \text{（IFFT）}\ }\
 \underbrace{(y_0,\dots,y_{n-1})}_{\text{点值表达}}
@@ -460,7 +422,6 @@ $$
 给定向量 $a=(a_0,\dots,a_{n-1})$、$b=(b_0,\dots,b_{n-1})$，把它们看成多项式
 
 $$
-
 A(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1},\qquad B(x)=b_0+b_1x+\cdots+b_{n-1}x^{n-1}
 $$
 
@@ -481,14 +442,12 @@ $$
 对
 
 $$
-
 a=a_{n-1}\cdots a_1a_0,\qquad b=b_{n-1}\cdots b_1b_0
 $$
 
 生成两个 $n$ 次多项式 $p,q$；注意到 $a=p(10)$，$b=q(10)$，求
 
 $$
-
 r(10)=a\cdot b
 $$
 
