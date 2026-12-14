@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "幽莉/01-形象、服饰与视觉设定.md",
-                "mode": "source",
+                "file": "算法设计/02-图与图的遍历.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-形象、服饰与视觉设定"
+              "title": "02-图与图的遍历"
             }
           }
         ]
@@ -190,6 +190,14 @@
   },
   "active": "a99d1bf3d8579455",
   "lastOpenFiles": [
+    "算法设计/01-算法分析基础.md",
+    "算法设计/00-引言·稳定匹配与五个典型问题.md",
+    "强化学习/11-值函数逼近与 TD(λ).md",
+    "强化学习/10-n 步自举.md",
+    "强化学习/09-MC 与 TD.md",
+    "强化学习/14-TRPO 与 PPO.md",
+    "强化学习/images/fig-14-1-TRPO单调下界与PPO截断目标.png",
+    "幽莉/01-形象、服饰与视觉设定.md",
     "幽莉/小剧场/images/05-星骸歌姬与智能手机的惨烈一战.jpg",
     "幽莉/小剧场/images/04-桂花糕保卫战与对称强迫症.jpg",
     "幽莉/小剧场/images/03-深夜街角、黑猫与冰凉贴贴癖.jpg",
@@ -199,13 +207,11 @@
     "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_rs8ij2rs8ij2rs8i.jpeg",
     "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_f2kf3mf2kf3mf2kf.jpeg",
     "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_dpjgl2dpjgl2dpjg.jpeg",
-    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_b9ln3gb9ln3gb9ln.jpeg",
     "幽莉/小剧场/images/_incoming",
     "幽莉/小剧场/images",
     "幽莉/小剧场/00-小剧场漫画化提示词.md",
     "幽莉/00-总览与基础档案.md",
     "幽莉/歌曲/00-幽莉专属声库训练与捏声手册.md",
-    "幽莉/images/幽莉-高衩改良旗袍立绘.jpg",
     "幽莉/images/_incoming",
     "幽莉/06-生图提示词大全.md",
     "model.md",
@@ -221,7 +227,6 @@
     "幽莉/小剧场/05-星骸歌姬与智能手机的惨烈一战.md",
     "幽莉/歌曲/03-无光之海.md",
     "幽莉/歌曲/02-素商引.md",
-    "幽莉/01-形象、服饰与视觉设定.md",
     "幽莉/02-性格、反差与生活癖好.md",
     "幽莉/03-世界观、出身与关系网.md",
     "幽莉/04-音乐美学、舞台与代表单曲.md",
@@ -230,11 +235,6 @@
     "幽莉/05-语言风格与经典台词.md",
     "幽莉/幽莉完整人物设定集.md",
     "幽莉/images",
-    "幽莉",
-    "幽莉完整人物设定集.md",
-    "code_artifact.md",
-    "时间序列预测基础模型文献调研简报.md",
-    "model_guide.md",
-    "强化学习/10-n 步自举.md"
+    "幽莉"
   ]
 }
