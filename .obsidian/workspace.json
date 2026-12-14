@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "幽莉/歌曲/00-幽莉专属声库训练与捏声手册.md",
+                "file": "幽莉/01-形象、服饰与视觉设定.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00-幽莉专属声库训练与捏声手册"
+              "title": "01-形象、服饰与视觉设定"
             }
           }
         ]
@@ -190,24 +190,27 @@
   },
   "active": "a99d1bf3d8579455",
   "lastOpenFiles": [
+    "幽莉/小剧场/images/05-星骸歌姬与智能手机的惨烈一战.jpg",
+    "幽莉/小剧场/images/04-桂花糕保卫战与对称强迫症.jpg",
+    "幽莉/小剧场/images/03-深夜街角、黑猫与冰凉贴贴癖.jpg",
+    "幽莉/小剧场/images/02-五分钟离线期与长发自缠事故.jpg",
+    "幽莉/小剧场/images/01-静默剧场与合扇之后.jpg",
+    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_9b3w819b3w819b3w.jpeg",
+    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_rs8ij2rs8ij2rs8i.jpeg",
+    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_f2kf3mf2kf3mf2kf.jpeg",
+    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_dpjgl2dpjgl2dpjg.jpeg",
+    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_b9ln3gb9ln3gb9ln.jpeg",
+    "幽莉/小剧场/images/_incoming",
+    "幽莉/小剧场/images",
+    "幽莉/小剧场/00-小剧场漫画化提示词.md",
+    "幽莉/00-总览与基础档案.md",
+    "幽莉/歌曲/00-幽莉专属声库训练与捏声手册.md",
     "幽莉/images/幽莉-高衩改良旗袍立绘.jpg",
-    "幽莉/images/幽莉-配件-03-发饰与星芒颈环.jpg",
-    "幽莉/images/幽莉-配件-02-丝袜与红底高跟.jpg",
-    "幽莉/images/幽莉-配件-01-黑金星轨折扇.jpg",
-    "幽莉/images/幽莉-表情-06-倦怠冷淡.jpg",
-    "幽莉/images/幽莉-表情-05-闭目吟唱.jpg",
-    "幽莉/images/幽莉-表情-04-居高临下.jpg",
-    "幽莉/images/幽莉-表情-03-嫌弃蔑视.jpg",
-    "幽莉/images/_incoming/Gemini_Generated_Image_vlrvn2vlrvn2vlrv.jpeg",
-    "幽莉/images/_incoming/Gemini_Generated_Image_sdxmuksdxmuksdxm.jpeg",
-    "幽莉/images/_incoming/Gemini_Generated_Image_rhhzmzrhhzmzrhhz.jpeg",
     "幽莉/images/_incoming",
     "幽莉/06-生图提示词大全.md",
-    "幽莉/00-总览与基础档案.md",
     "model.md",
     "幽莉/小剧场/01-静默剧场与合扇之后.md",
     "幽莉/歌曲/01-碎星辞.md",
-    "幽莉/歌曲/00-幽莉专属声库训练与捏声手册.md",
     "幽莉/歌曲/demo/01-碎星辞-引子与主歌试听.mid",
     "幽莉/歌曲/demo/01-碎星辞-引子与主歌试听.wav",
     "幽莉/歌曲/demo",
@@ -232,9 +235,6 @@
     "code_artifact.md",
     "时间序列预测基础模型文献调研简报.md",
     "model_guide.md",
-    "images",
-    "强化学习/10-n 步自举.md",
-    "数据结构/02-2-线性表·链表.md",
-    "数据结构/sketch-05-2411209-strings.pdf"
+    "强化学习/10-n 步自举.md"
   ]
 }
