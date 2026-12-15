@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "29eed26b7a083fcf",
+        "id": "0bf41b6ad0599880",
         "type": "tabs",
         "children": [
           {
-            "id": "a99d1bf3d8579455",
+            "id": "67f84a5509250a80",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "算法设计/02-图与图的遍历.md",
+                "file": "随机过程/21-习题与作业汇总解析.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02-图与图的遍历"
+              "title": "21-习题与作业汇总解析"
             }
           }
         ]
@@ -188,8 +188,22 @@
       "bases:新建数据库": false
     }
   },
-  "active": "a99d1bf3d8579455",
+  "active": "67f84a5509250a80",
   "lastOpenFiles": [
+    "幽莉/小剧场/images/06-无光水岸、反色爱心与后背系带.jpg",
+    "幽莉/小剧场/00-小剧场漫画化提示词.md",
+    "随机过程/21-习题与作业汇总解析.md",
+    "未命名.md",
+    "幽莉/06-生图提示词大全.md",
+    "幽莉/07-角色扮演指令卡.md",
+    "幽莉/小剧场/06-无光水岸、反色爱心与后背系带.md",
+    "幽莉/images/幽莉-泳装海滨立绘.jpg",
+    "幽莉/images/幽莉-泳装三视图-01-正面.jpg",
+    "幽莉/images/幽莉-泳装三视图-02-侧面.jpg",
+    "幽莉/images/幽莉-泳装三视图-03-背面.jpg",
+    "幽莉/images/幽莉-泳装配件-细节设定.jpg",
+    "幽莉/01-形象、服饰与视觉设定.md",
+    "算法设计/02-图与图的遍历.md",
     "算法设计/01-算法分析基础.md",
     "算法设计/00-引言·稳定匹配与五个典型问题.md",
     "强化学习/11-值函数逼近与 TD(λ).md",
@@ -197,23 +211,15 @@
     "强化学习/09-MC 与 TD.md",
     "强化学习/14-TRPO 与 PPO.md",
     "强化学习/images/fig-14-1-TRPO单调下界与PPO截断目标.png",
-    "幽莉/01-形象、服饰与视觉设定.md",
     "幽莉/小剧场/images/05-星骸歌姬与智能手机的惨烈一战.jpg",
     "幽莉/小剧场/images/04-桂花糕保卫战与对称强迫症.jpg",
     "幽莉/小剧场/images/03-深夜街角、黑猫与冰凉贴贴癖.jpg",
     "幽莉/小剧场/images/02-五分钟离线期与长发自缠事故.jpg",
-    "幽莉/小剧场/images/01-静默剧场与合扇之后.jpg",
-    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_9b3w819b3w819b3w.jpeg",
-    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_rs8ij2rs8ij2rs8i.jpeg",
-    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_f2kf3mf2kf3mf2kf.jpeg",
-    "幽莉/小剧场/images/_incoming/Gemini_Generated_Image_dpjgl2dpjgl2dpjg.jpeg",
     "幽莉/小剧场/images/_incoming",
     "幽莉/小剧场/images",
-    "幽莉/小剧场/00-小剧场漫画化提示词.md",
     "幽莉/00-总览与基础档案.md",
     "幽莉/歌曲/00-幽莉专属声库训练与捏声手册.md",
     "幽莉/images/_incoming",
-    "幽莉/06-生图提示词大全.md",
     "model.md",
     "幽莉/小剧场/01-静默剧场与合扇之后.md",
     "幽莉/歌曲/01-碎星辞.md",
@@ -226,14 +232,8 @@
     "幽莉/歌曲/04-绯烬夜曲.md",
     "幽莉/小剧场/05-星骸歌姬与智能手机的惨烈一战.md",
     "幽莉/歌曲/03-无光之海.md",
-    "幽莉/歌曲/02-素商引.md",
-    "幽莉/02-性格、反差与生活癖好.md",
-    "幽莉/03-世界观、出身与关系网.md",
-    "幽莉/04-音乐美学、舞台与代表单曲.md",
     "幽莉/小剧场",
     "幽莉/歌曲",
-    "幽莉/05-语言风格与经典台词.md",
-    "幽莉/幽莉完整人物设定集.md",
     "幽莉/images",
     "幽莉"
   ]
