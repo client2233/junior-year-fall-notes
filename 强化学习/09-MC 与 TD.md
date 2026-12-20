@@ -92,6 +92,63 @@ $$
 > 2. **为什么 MC 要等一幕结束**：它不 bootstrap，回报必须拿到手。
 > 3. **为什么 TD 的方差比 MC 小、偏差比 MC 大**：它把「后面的随机性」换成「一个估计值」，随机性被砍掉的同时，把估计的误差也带了进来。
 
+## 9.1.4 随机逼近（SA）、Robbins–Monro 与 SGD（赵世钰 PPT 第六讲）
+
+在从 MC 跨到 TD 之前，最容易困惑的问题是：**TD 的迭代式为什么长成 $V\leftarrow V+\alpha(\text{目标}-V)$ 的样子，它为什么能收敛？** 赵世钰 PPT 第六讲专门补上了这块数学桥梁：TD 本质上是**随机逼近（stochastic approximation, SA）**的特例。
+
+### 增量式均值估计
+
+由样本均值 $w_{k+1}=\dfrac{1}{k}\sum_{i=1}^k x_i$ 拆出最后一项，即得
+
+$$
+w_{k+1}=\frac{1}{k}\bigl((k-1)w_k+x_k\bigr)=w_k-\frac{1}{k}(w_k-x_k)
+$$
+
+将 $\dfrac{1}{k}$ 推广为一般正步长 $\alpha_k>0$：$w_{k+1}=w_k-\alpha_k(w_k-x_k)$。这样每来一个样本就能立刻得到估计，不必等全部样本收集完毕。
+
+### Robbins–Monro（RM）算法与收敛定理
+
+考虑黑箱求根问题 $g(w)=0$（未知 $g$ 的表达式与导数；优化问题 $\min J(w)$ 可转为 $g(w)=\nabla_w J(w)=0$），每次只能获得带噪观测 $\tilde g(w_k,\eta_k)=g(w_k)+\eta_k$。RM 迭代为：
+
+$$
+w_{k+1}=w_k-a_k\,\tilde g(w_k,\eta_k),\qquad k=1,2,3,\dots
+$$
+
+- **均值估计是特殊 RM**：令 $g(w)=w-\mathbb{E}[X]$，观测值 $\tilde g(w,\eta)=w-x=(w-\mathbb{E}[X])+(\mathbb{E}[X]-x)=g(w)+\eta$，代回即得 $w_{k+1}=w_k-\alpha_k(w_k-x_k)$。
+
+> **定理（Robbins–Monro 收敛定理）** 在 RM 算法中，若同时满足：
+> 1. $\forall w,\ 0<c_1\le\nabla_w g(w)\le c_2$（严格单调递增保证根存在唯一，梯度有上界防止步子炸掉）；
+> 2. $\displaystyle\sum_{k=1}^\infty a_k=\infty$ 且 $\displaystyle\sum_{k=1}^\infty a_k^2<\infty$（后者保证 $a_k\to 0$ 以抑制噪声，前者保证不会衰减过快导致离初值太远时走不到根）；
+> 3. $\mathbb{E}[\eta_k\mid\mathcal H_k]=0$ 且 $\mathbb{E}[\eta_k^2\mid\mathcal H_k]<\infty$（零均值、有限二阶矩，不要求高斯），其中 $\mathcal H_k=\{w_k,w_{k-1},\dots\}$；
+>
+> 则 $w_k$ **以概率 1（w.p.1）收敛**到 $g(w^*)=0$ 的唯一根 $w^*$。
+
+- **典型步长**：$a_k=1/k$（$\sum_{k=1}^n\frac{1}{k}-\ln n\to\kappa\approx 0.577$ 欧拉-马歇罗尼常数，故发散；巴塞尔级数 $\sum_{k=1}^\infty\frac{1}{k^2}=\frac{\pi^2}{6}<\infty$）。
+- **实践注记**：许多 RL 算法仍取足够小的常数步长 $\alpha$（虽不满足 $\sum a_k^2<\infty$，但能在期望/邻域意义下收敛并跟踪非平稳变化）。
+- **Dvoretzky 定理（选讲，TD/Q 收敛证明底座）**：对随机过程 $w_{k+1}=(1-\alpha_k)w_k+\beta_k\eta_k$（$\alpha_k,\beta_k\ge 0$），若 w.p.1 满足 $\sum\alpha_k=\infty$、$\sum\alpha_k^2<\infty$、$\sum\beta_k^2<\infty$ 以及 $\mathbb{E}[\eta_k\mid\mathcal H_k]=0$、$\mathbb{E}[\eta_k^2\mid\mathcal H_k]\le C$，则 $w_k\to 0$ w.p.1。
+
+### 随机梯度下降（SGD）及其收敛模式
+
+针对 $\min_w J(w)=\mathbb{E}[f(w,X)]$：
+- **SGD 是特殊 RM**：令 $g(w)=\nabla_w J(w)=\mathbb{E}[\nabla_w f(w,X)]$，带噪观测 $\tilde g(w,\eta)=\nabla_w f(w,x)=g(w)+(\nabla_w f(w,x)-\mathbb{E}[\nabla_w f(w,X)])$，即得 $w_{k+1}=w_k-\alpha_k\nabla_w f(w_k,x_k)$。
+  - 特例：取 $f(w,X)=\frac{1}{2}\|w-X\|^2$，则 $\nabla_w f=w-X$，SGD 恰为增量均值估计。
+- **SGD 收敛定理**：若 $0<c_1\le\nabla_w^2 f(w,X)\le c_2$、$\sum a_k=\infty$ 且 $\sum a_k^2<\infty$、$\{x_k\}$ iid，则 $w_k\to w^*$ w.p.1。
+- **收敛模式（相对误差界）**：定义随机梯度与真实梯度的相对误差 $\delta_k=\dfrac{|\nabla_w f(w_k,x_k)-\mathbb{E}[\nabla_w f(w_k,X)]|}{|\mathbb{E}[\nabla_w f(w_k,X)]|}$。若严格凸 $\nabla_w^2 f\ge c>0$，由中值定理与 $\mathbb{E}[\nabla_w f(w^*,X)]=0$ 可得
+
+$$
+\delta_k\le\frac{|\nabla_w f(w_k,x_k)-\mathbb{E}[\nabla_w f(w_k,X)]|}{c\,|w_k-w^*|}
+$$
+
+  **结论**：离 $w^*$ 远时 $\delta_k$ 小，SGD 表现接近 GD（**快速逼近邻域**）；接近 $w^*$ 时 $\delta_k$ 变大，在 $w^*$ 邻域内呈现**随机震荡**。
+- **确定性表述**：对有限数据集 $\min_w\frac{1}{n}\sum_{i=1}^n f(w,x_i)$，引入均匀分布随机变量 $p(X=x_i)=\frac{1}{n}$，即可精确写成 $\min_w\mathbb{E}[f(w,X)]$，因此 $x_k$ 应从 $\{x_i\}_{i=1}^n$ 中**均匀独立抽样**（可重复）。
+- **BGD / MBGD / SGD 对比**：
+
+| 方法 | 更新式 | 样本数 | 备注 |
+|---|---|---|---|
+| **BGD**（批量梯度下降） | $w_{k+1}=w_k-\frac{\alpha_k}{n}\sum_{i=1}^n\nabla_w f(w_k,x_i)$ | 全部 $n$ 个（各用一次） | 逼近真实梯度，每步昂贵 |
+| **MBGD**（小批量） | $w_{k+1}=w_k-\frac{\alpha_k}{m}\sum_{j\in I_k}\nabla_w f(w_k,x_j)$ | 随机抽 $m$ 个 | $m=1$ 为 SGD；**严格来说 $m=n$ 时 MBGD $\neq$ BGD**（有放回抽样可能重复） |
+| **SGD**（随机梯度下降） | $w_{k+1}=w_k-\alpha_k\nabla_w f(w_k,x_k)$ | 随机抽 $1$ 个 | 方差大但灵活高效 |
+
 ## 9.2 TD(0)：最简的时序差分
 
 $$
@@ -108,6 +165,26 @@ $$
 > - $\alpha$ 固定 $\Rightarrow$ **指数加权平均**，越近的回报权重越大，收敛到的是「近期平均」而不是全体平均，还带一个不为零的稳态方差。
 >
 > 所以 TD 和「常数 $\alpha$ 的 MC」在这一点上是同一类东西（都在跟踪一个移动目标），而和「$\alpha=1/N$ 的 MC」不是。课件把这两种 MC 混着讲，容易让人以为 MC 天然无偏。[[02-多臂赌博机]] §2.3 讨论过同一个区别。
+
+### 9.2.1 TD(0) 作为 RM 算法与双符号约定（赵世钰 PPT 第七讲）
+
+把贝尔曼期望方程 $v_\pi(s)=\mathbb{E}[R+\gamma v_\pi(S')\mid s]$ 改写成求根方程 $g(v(s))=v(s)-\mathbb{E}[R+\gamma v_\pi(S')\mid s]=0$。其带噪观测为
+
+$$
+\tilde g(v(s))=v(s)-\bigl[r+\gamma v_\pi(s')\bigr]
+$$
+
+套用 RM 算法得 $v_{k+1}(s)=v_k(s)-\alpha_k\bigl(v_k(s)-[r_k+\gamma v_\pi(s_k')]\bigr)$。为去掉两个理想假设，做两步替换：
+1. 把 iid 样本 $\{(s,r,s')\}$ 改为轨迹上的顺序样本 $\{(s_t,r_{t+1},s_{t+1})\}$；
+2. 把未知真值 $v_\pi(s_{t+1})$ 改为当前估计 $v_t(s_{t+1})$。
+
+这就恰好得到 **TD(0)**！此外，TD 误差可解释为**新息（innovation）**：当 $v_t=v_\pi$ 时有 $\mathbb{E}_\pi[\delta_{\pi,t}\mid S_t=s_t]=0$，非零的 $\delta_t$ 反映了当前估计与真值之间的偏差以及该步经验带来的新信息。
+
+> **双符号约定提醒**（考场极易搞反！）：
+> - **Sutton / 本笔记**：$\delta_t\triangleq R_{t+1}+\gamma V(S_{t+1})-V(S_t)$，更新式 $V(S_t)\leftarrow V(S_t)+\alpha_t\delta_t$；
+> - **赵世钰 PPT 第七讲**：$\delta_t\triangleq v(s_t)-[r_{t+1}+\gamma v(s_{t+1})]$，更新式 $v_{t+1}(s_t)=v_t(s_t)-\alpha_t\delta_t$。
+>
+> 两者互为相反数，代入后的最终更新完全一致；解题时**务必先写明自己采用的 $\delta_t$ 定义**。
 
 ## 9.3 偏差与方差
 
@@ -338,15 +415,23 @@ $$
 
 差别全在 $\hat T$ 怎么定义、以及它采样掉了哪一层：
 
-| 算法 | 目标 $\hat TQ$ | 采样了 | 把哪一层积掉了 | 估计对象 | on/off |
+| 算法 | 目标 $\hat TQ$ | 采样了 | 把哪一层积掉了 | 估计对象 / 求解方程 | on/off |
 |---|---|---|---|---|---|
-| Sarsa | $R+\gamma Q(S',A')$ | $R,S',A'$ | 无 | $q_\pi$ | on |
-| Expected Sarsa | $R+\gamma\sum_a\pi(a\mid S')Q(S',a)$ | $R,S'$ | $A'$（对 $\pi$ 求期望） | $q_\pi$ | on（$\pi$ 取贪婪时变 off） |
-| Q-learning | $R+\gamma\max_aQ(S',a)$ | $R,S'$ | $A'$（用 $\max$ 取代期望） | $q^*$ | off |
-| TD(0) | $R+\gamma V(S')$ | $R,S'$ | 动作（被 $\pi$ 积分掉） | $v_\pi$ | on |
-| Double Q | $R+\gamma Q_2(S',\arg\max_aQ_1)$ | $R,S'$ | 同上，但换一个表取值 | $q^*$ | off |
+| Sarsa | $R+\gamma Q(S',A')$ | $R,S',A'$ | 无 | $q_\pi$（BE） | on |
+| n 步 Sarsa | $\sum_{k=0}^{n-1}\gamma^k R_{t+k+1}+\gamma^n Q(S_{t+n},A_{t+n})$ | $n$ 步序列 | 无 | $q_\pi$（BE） | on |
+| Expected Sarsa | $R+\gamma\sum_a\pi(a\mid S')Q(S',a)$ | $R,S'$ | $A'$（对 $\pi$ 求期望） | $q_\pi$（BE） | on（$\pi$ 取贪婪时变 off） |
+| Q-learning | $R+\gamma\max_aQ(S',a)$ | $R,S'$ | $A'$（用 $\max$ 取代期望） | $q^*$（**BOE**） | off |
+| Double Q | $R+\gamma Q_2(S',\arg\max_aQ_1)$ | $R,S'$ | 同上，但换一个表取值 | $q^*$（**BOE**） | off |
+| TD(0) | $R+\gamma V(S')$ | $R,S'$ | 动作（被 $\pi$ 积分掉） | $v_\pi$（BE） | on |
+| MC（取 $\alpha_t=1$） | $R_{t+1}+\gamma R_{t+2}+\cdots$ | 整幕 | 无 | $q_\pi$（BE） | on（加 IS 可 off） |
 
 **这张表的读法**：从 Sarsa 往右，每走一步就多积掉一层随机性，方差降一档，而「积掉的那一层是用真实策略还是用 $\max$」决定了它是 on 还是 off。
+
+> **on-policy vs off-policy 判定双标准（赵世钰 PPT 第七讲 Slide 47–50）**：
+> 1. **看数学方程**：目标里是否依赖与行为策略相同的后继动作 $A'\sim\pi(S')$；
+> 2. **看所需样本元组**：Sarsa 需 $(s_t,a_t,r_{t+1},s_{t+1},a_{t+1})$ 且 $a_{t+1}\sim\pi_t$（故 on）；Q-learning 只需 $(s_t,a_t,r_{t+1},s_{t+1})$，给定 $(s_t,a_t)$ 后 $r_{t+1},s_{t+1}$ 与策略无关（故 off，既可离轨也可同轨实现）。
+>
+> （勘误：赵世钰 PPT 第七讲 Slide 59 的 Q-learning 对应 BOE 漏写了 $\gamma$，正确形式为 $q(s,a)=\mathbb{E}[R_{t+1}+\gamma\max_a q(S_{t+1},a)\mid S_t=s,A_t=a]$。）
 
 ## 9.12 收敛条件汇总
 
