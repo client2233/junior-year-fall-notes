@@ -55,12 +55,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "算法设计/12-网络流·最大流与最小割.md",
+                "file": "算法设计/14-网络流·二分匹配与不交路径.md",
                 "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "12-网络流·最大流与最小割"
+              "title": "14-网络流·二分匹配与不交路径"
             }
           },
           {
@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "信息论/04-变长码、Kraft不等式与第一编码定理.md",
+                "file": "信息论/02-数据处理不等式、Fano与信源编码定理.md",
                 "mode": "preview",
-                "source": true
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "04-变长码、Kraft不等式与第一编码定理"
+              "title": "02-数据处理不等式、Fano与信源编码定理"
             }
           },
           {
@@ -97,12 +97,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数据结构/06-树与二叉树.md",
+                "file": "数据结构/08-查找.md",
                 "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "06-树与二叉树"
+              "title": "08-查找"
             }
           },
           {
@@ -139,16 +139,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "生物信息学/07-1-分子进化·系统树与距离矩阵.md",
+                "file": "强化学习/10-n 步自举.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "07-1-分子进化·系统树与距离矩阵"
+              "title": "10-n 步自举"
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -244,7 +244,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "数据结构/06-树与二叉树.md",
+            "file": "算法设计/14-网络流·二分匹配与不交路径.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -300,13 +300,22 @@
       "bases:新建数据库": false
     }
   },
-  "active": "dbcf8a337c561c08",
+  "active": "5c56304ba4186875",
   "lastOpenFiles": [
+    "算法设计/12-网络流·最大流与最小割.md",
+    "算法设计/14-网络流·二分匹配与不交路径.md",
+    "算法设计/13-网络流·增广路径的改进与缩放算法.md",
+    "强化学习/10-n 步自举.md",
+    "生物信息学/07-1-分子进化·系统树与距离矩阵.md",
+    "信息论/02-数据处理不等式、Fano与信源编码定理.md",
+    "信息论/01-熵、相对熵与互信息.md",
+    "信息论/03-变长码、Kraft不等式与第一编码定理.md",
+    "数理方程/33-波方程的Cauchy问题与dAlembert公式.md",
     "数据结构/08-查找.md",
+    "数据结构/06-树与二叉树.md",
     "信息论/04-变长码、Kraft不等式与第一编码定理.md",
     "信息论/03-信息论期末复习笔记：无损信源编码与数据压缩.md",
     "强化学习/11-值函数逼近与 TD(λ).md",
-    "强化学习/10-n 步自举.md",
     "强化学习/09-MC 与 TD.md",
     "数值分析/26-非线性方程·二分法与不动点迭代.md",
     "泛函分析/17-大定理·Hahn-Banach延拓定理.md",
@@ -318,16 +327,7 @@
     "图论/19-Hall条件与亏量.md",
     "图论/20-点覆盖与支配.md",
     "图论/29-平面图与对偶.md",
-    "算法设计/12-网络流·最大流与最小割.md",
     "泛函分析/16-连续线性算子·投影算子.md",
-    "生物信息学/07-1-分子进化·系统树与距离矩阵.md",
-    "生物信息学/06-5-感知机·原始形式与对偶形式.md",
-    "数理方程/33-波方程的Cauchy问题与dAlembert公式.md",
-    "数理方程/32-波方程的分离变量法.md",
-    "数值分析/25-数值微分·插值型求导公式.md",
-    "数值分析/24-数值积分·Gauss型求积公式.md",
-    "数值分析/23-数值积分·复化求积与自适应算法.md",
-    "数值分析/22-数值积分·求积公式与代数精度.md",
     "图论/images/fig-30-1-风车图.png",
     "图论/images/fig-29-2-逐边构造对偶.png",
     "图论/images/fig-29-1-K5减边三角剖分.png",
