@@ -4,67 +4,27 @@
     "type": "split",
     "children": [
       {
-        "id": "8ed975eec0546906",
+        "id": "ff75b677b669f0ce",
         "type": "tabs",
         "children": [
           {
-            "id": "2b08b026a9087e78",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "随机过程/24-特征函数、多维高斯向量与中心极限定理.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "24-特征函数、多维高斯向量与中心极限定理"
-            }
-          },
-          {
-            "id": "a8f7c43d4e54e96c",
+            "id": "16b1281e3bf7cf94",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "数据结构/09-排序.md",
                 "mode": "preview",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "09-排序"
             }
-          },
-          {
-            "id": "c3737dc35d7de340",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "数据结构/07-图.md",
-                "mode": "preview",
-                "source": true
-              },
-              "icon": "lucide-file",
-              "title": "07-图"
-            }
-          },
-          {
-            "id": "070d3e750a4baa96",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "数据结构/10-自测题汇总与解析.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "10-自测题汇总与解析"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -231,34 +191,34 @@
       "bases:新建数据库": false
     }
   },
-  "active": "c3737dc35d7de340",
+  "active": "16b1281e3bf7cf94",
   "lastOpenFiles": [
+    "数据结构/08-查找.md",
+    "数据结构/07-图.md",
     "数据结构/06-树与二叉树.md",
     "数据结构/05-数组与特殊矩阵.md",
     "数据结构/04-串.md",
     "数据结构/03-栈与队列.md",
     "数据结构/02-2-线性表·链表.md",
     "数据结构/02-1-线性表·顺序表.md",
-    "数据结构/10-自测题汇总与解析.md",
-    "离散数学/04-二元关系与函数.md",
-    "数据结构/09-排序.md",
-    "随机过程/21-习题与作业汇总解析.md",
     "数据结构/01-数据结构与算法概论.md",
-    "随机过程/24-特征函数、多维高斯向量与中心极限定理.md",
-    "随机过程/23-弱收敛、Skorokhod表示与等价刻画.md",
-    "随机过程/22-De-Moivre-Laplace定理与局部中心极限定理.md",
-    "随机过程/17-Borel-Cantelli与强大数定律.md",
-    "随机过程/19-随机级数收敛.md",
-    "随机过程/01-测度与概率空间.md",
-    "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
-    "泛函分析/22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）.md",
-    "泛函分析/10-Hilbert空间·正交分解.md",
-    "数理方程/35-dAlembert公式的分解证明与半无界弦.md",
-    "泛函分析/01-预备·Zorn引理与向量空间.md",
-    "泛函分析/21-大定理·开映射与闭图像定理.md",
-    "数理方程/37-二维波方程与降维法.md",
-    "数理方程/36-球平均法与三维Kirchhoff公式.md",
-    "数理方程/33-波方程的Cauchy问题与dAlembert公式.md",
+    "图论/17-Hamilton圈与充分条件.md",
+    "图论/16-Euler遍历与圈分解.md",
+    "图论/15-平均度与高连通子图.md",
+    "图论/14-Menger定理.md",
+    "图论/12-连通度与块.md",
+    "图论/10-树的嵌入与密度条件.md",
+    "图论/09-删缩递推与Prüfer标号树.md",
+    "图论/05-最长路·二部图与奇圈判据.md",
+    "数理方程/38-第一至第五次作业汇总与解析.md",
+    "research_proposal_report.md",
+    "code_artifact.md",
+    "model.md",
+    "model_guide.md",
+    "时间序列预测基础模型文献调研简报.md",
+    "图论/13-耳分解.md",
+    "图论/07-树的结构与等价刻画.md",
+    "图论/08-生成树·基本圈与基本割.md",
     "随机过程/images/fig-26-2-布朗运动二次变差与Holder临界指数.png",
     "随机过程/images/fig-26-1-布朗运动自相似缩放与时间反演.png",
     "随机过程/images/fig-25-2-布朗运动修正反例与二进剖分.png",
