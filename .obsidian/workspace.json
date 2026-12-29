@@ -25,57 +25,24 @@
             }
           },
           {
-            "id": "ce83a92f1956345d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "图论/21-Tutte定理与因子.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "21-Tutte定理与因子"
-            }
-          },
-          {
-            "id": "18ff6966c31d6bc8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "图论/19-Hall条件与亏量.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "19-Hall条件与亏量"
-            }
-          },
-          {
             "id": "5c0a9c558198ce77",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "泛函分析/20-大定理·一致有界原理.md",
-                "mode": "source",
+                "file": "算法设计/03-贪心·区间调度与交换论证.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "20-大定理·一致有界原理"
+              "title": "03-贪心·区间调度与交换论证"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -242,16 +209,20 @@
       "bases:新建数据库": false
     }
   },
-  "active": "16b1281e3bf7cf94",
+  "active": "5c0a9c558198ce77",
   "lastOpenFiles": [
+    "算法设计/04-贪心·最短路径与最小生成树.md",
+    "算法设计/03-贪心·区间调度与交换论证.md",
+    "泛函分析/20-大定理·一致有界原理.md",
+    "图论/19-Hall条件与亏量.md",
+    "图论/32-习题与解答对照（第8–14章与综合问题）.md",
+    "图论/29-平面图与对偶.md",
     "图论/31-习题与解答对照（第1–7章）.md",
     "图论/21-Tutte定理与因子.md",
-    "图论/19-Hall条件与亏量.md",
     "图论/20-点覆盖与支配.md",
     "图论/23-边染色与Vizing定理.md",
     "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
     "数理方程/38-第一至第七次作业汇总与解析.md",
-    "泛函分析/20-大定理·一致有界原理.md",
     "数据结构/09-排序.md",
     "数据结构/08-查找.md",
     "数据结构/07-图.md",
@@ -266,10 +237,6 @@
     "图论/16-Euler遍历与圈分解.md",
     "图论/15-平均度与高连通子图.md",
     "图论/14-Menger定理.md",
-    "图论/12-连通度与块.md",
-    "图论/10-树的嵌入与密度条件.md",
-    "图论/09-删缩递推与Prüfer标号树.md",
-    "图论/05-最长路·二部图与奇圈判据.md",
     "随机过程/images/fig-26-2-布朗运动二次变差与Holder临界指数.png",
     "随机过程/images/fig-26-1-布朗运动自相似缩放与时间反演.png",
     "随机过程/images/fig-25-2-布朗运动修正反例与二进剖分.png",
