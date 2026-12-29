@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数据结构/09-排序.md",
+                "file": "图论/32-习题与解答对照（第8–14章与综合问题）.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,58 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "09-排序"
+              "title": "32-习题与解答对照（第8–14章与综合问题）"
+            }
+          },
+          {
+            "id": "ce83a92f1956345d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "图论/21-Tutte定理与因子.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "21-Tutte定理与因子"
+            }
+          },
+          {
+            "id": "18ff6966c31d6bc8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "图论/19-Hall条件与亏量.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "19-Hall条件与亏量"
+            }
+          },
+          {
+            "id": "5c0a9c558198ce77",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "泛函分析/20-大定理·一致有界原理.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "20-大定理·一致有界原理"
             }
           }
         ]
@@ -193,6 +244,15 @@
   },
   "active": "16b1281e3bf7cf94",
   "lastOpenFiles": [
+    "图论/31-习题与解答对照（第1–7章）.md",
+    "图论/21-Tutte定理与因子.md",
+    "图论/19-Hall条件与亏量.md",
+    "图论/20-点覆盖与支配.md",
+    "图论/23-边染色与Vizing定理.md",
+    "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
+    "数理方程/38-第一至第七次作业汇总与解析.md",
+    "泛函分析/20-大定理·一致有界原理.md",
+    "数据结构/09-排序.md",
     "数据结构/08-查找.md",
     "数据结构/07-图.md",
     "数据结构/06-树与二叉树.md",
@@ -210,15 +270,6 @@
     "图论/10-树的嵌入与密度条件.md",
     "图论/09-删缩递推与Prüfer标号树.md",
     "图论/05-最长路·二部图与奇圈判据.md",
-    "数理方程/38-第一至第五次作业汇总与解析.md",
-    "research_proposal_report.md",
-    "code_artifact.md",
-    "model.md",
-    "model_guide.md",
-    "时间序列预测基础模型文献调研简报.md",
-    "图论/13-耳分解.md",
-    "图论/07-树的结构与等价刻画.md",
-    "图论/08-生成树·基本圈与基本割.md",
     "随机过程/images/fig-26-2-布朗运动二次变差与Holder临界指数.png",
     "随机过程/images/fig-26-1-布朗运动自相似缩放与时间反演.png",
     "随机过程/images/fig-25-2-布朗运动修正反例与二进剖分.png",
