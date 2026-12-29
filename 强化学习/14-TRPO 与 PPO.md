@@ -363,7 +363,7 @@ end for
 
 | 维度 | Vanilla PG (REINFORCE / A2C) | TRPO | PPO (Clip) |
 |---|---|---|---|
-| 目标函数 | $\hat{\mathbb{E}}_t[\log\pi_\theta(a_t\mid s_t)\hat A_t]$ | $\hat{\mathbb{E}}_t[r_t(\theta)\hat A_t]$ | $\hat{\mathbb{E}}_t[\min(r_t\hat A_t,\mathrm{clip}(r_t,1\pm\epsilon)\hat A_t)]$ |
+| 目标函数 | $\hat{\mathbb{E}}_t[\log\pi_\theta(a_t\mid s_t)\hat A_t]$ | $\hat{\mathbb{E}}_t[r_t(\theta)\hat A_t] $\hat{\mathbb{E}}_t[\min(r_t\hat A_t,\mathrm{clip}(r_t,1\pm\epsilon)\hat A_t)]$ |
 | 步长控制机制 | 固定学习率 $\alpha$（易崩溃） | 硬约束 $\bar D_{\mathrm{KL}}(\theta_{\mathrm{old}},\theta)\le\delta$ + 线搜索 | 概率比截断（软约束/悲观下界） |
 | 优化器阶数 | 一阶（SGD / Adam） | **二阶**（FIM + 共轭梯度 + 线搜索） | **一阶**（SGD / Adam） |
 | 单批数据复用 | 只能更新 1 步 | 每批求解 1 次信赖域子问题 | 可安全做 **$K$ 轮小批量更新**（如 $K=3\sim 15$） |
@@ -383,18 +383,18 @@ end for
 
 ## 14.11 小结
 
-| 内容 | 核心结论 |
-|---|---|
-| 策略梯度的核心痛点 | 策略决定数据分布，步长迈坏导致「差策略 $\to$ 差数据 $\to$ 策略崩溃」 |
-| 性能差异引理 | $\eta(\tilde\pi)=\eta(\pi)+\sum_s\rho_{\tilde\pi}(s)\sum_a\tilde\pi(a\mid s)A_\pi(s,a)$ |
-| 局部替代函数 $L_\pi(\tilde\pi)$ | 用 $\rho_\pi$ 替换 $\rho_{\tilde\pi}$，再配合重要性采样；在 $\theta_{\mathrm{old}}$ 处与 $\eta$ 一阶匹配 |
-| TRPO 单调改进定理 | $\eta(\tilde\pi)\ge L_\pi(\tilde\pi)-C D_{\mathrm{KL}}^{\max}(\pi,\tilde\pi)$，$C=\frac{4\epsilon\gamma}{(1-\gamma)^2}$，属 MM 算法 |
-| 实用 TRPO 四步近似 | 惩罚项 $\to$ 硬约束 $\delta$；最大 KL $\to$ 平均 KL；蒙特卡洛估计（Single Path / Vine）；线性+二次近似 + CG + 线搜索 |
-| Fisher 信息矩阵 | $A=\nabla_\theta^2\bar D_{\mathrm{KL}}(\theta_{\mathrm{old}},\theta)\big|_{\theta_{\mathrm{old}}}$ 是 KL 散度的局部曲率；自然梯度 $A^{-1}g$ 坐标系无关 |
-| 高效求解 | CG 只依赖 Fisher-向量乘积 $y\mapsto J^{\mathsf T}MJy$（10% 子采样、10 步迭代），最大步长 $\beta=\sqrt{2\delta/(s^{\mathsf T}As)}$ 后做回溯线搜索 |
-| PPO-Penalty | 无约束目标 $r_t\hat A_t-\beta D_{\mathrm{KL}}$，按实际 KL 与 $d_{\mathrm{target}}$ 的比值乘/除 $2$ 动态调 $\beta$ |
-| PPO-Clip | $\min(r_t\hat A_t,\mathrm{clip}(r_t,1-\epsilon,1+\epsilon)\hat A_t)$；「变好越界截断、变差越界保留」，是 $L^{\mathrm{CPI}}$ 的悲观下界 |
-| 完整 PPO 与 GAE | $L^{\mathrm{CLIP}}-c_1 L^{\mathrm{VF}}+c_2 S[\pi_\theta]$ + 截断 GAE $\hat A_t=\sum_{l=0}^{T-t-1}(\gamma\lambda)^l\delta_{t+l}$ + 并行采样 + $K$ 轮 Adam |
+| 内容                        | 核心结论                                                                                                                                              |                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 策略梯度的核心痛点                 | 策略决定数据分布，步长迈坏导致「差策略 $\to$ 差数据 $\to$ 策略崩溃」                                                                                                         |                                                             |
+| 性能差异引理                    | $\eta(\tilde\pi)=\eta(\pi)+\sum_s\rho_{\tilde\pi}(s)\sum_a\tilde\pi(a\mid s)A_\pi(s,a)$                                                           |                                                             |
+| 局部替代函数 $L_\pi(\tilde\pi)$ | 用 $\rho_\pi$ 替换 $\rho_{\tilde\pi}$，再配合重要性采样；在 $\theta_{\mathrm{old}}$ 处与 $\eta$ 一阶匹配                                                              |                                                             |
+| TRPO 单调改进定理               | $\eta(\tilde\pi)\ge L_\pi(\tilde\pi)-C D_{\mathrm{KL}}^{\max}(\pi,\tilde\pi)$，$C=\frac{4\epsilon\gamma}{(1-\gamma)^2}$，属 MM 算法                    |                                                             |
+| 实用 TRPO 四步近似              | 惩罚项 $\to$ 硬约束 $\delta$；最大 KL $\to$ 平均 KL；蒙特卡洛估计（Single Path / Vine）；线性+二次近似 + CG + 线搜索                                                            |                                                             |
+| Fisher 信息矩阵               | $A=\nabla_\theta^2\bar D_{\mathrm{KL}}(\theta_{\mathrm{old}},\theta)\big                                                                          | _{\theta_{\mathrm{old}}}$ 是 KL 散度的局部曲率；自然梯度 $A^{-1}g$ 坐标系无关 |
+| 高效求解                      | CG 只依赖 Fisher-向量乘积 $y\mapsto J^{\mathsf T}MJy$（10% 子采样、10 步迭代），最大步长 $\beta=\sqrt{2\delta/(s^{\mathsf T}As)}$ 后做回溯线搜索                              |                                                             |
+| PPO-Penalty               | 无约束目标 $r_t\hat A_t-\beta D_{\mathrm{KL}}$，按实际 KL 与 $d_{\mathrm{target}}$ 的比值乘/除 $2$ 动态调 $\beta$                                                   |                                                             |
+| PPO-Clip                  | $\min(r_t\hat A_t,\mathrm{clip}(r_t,1-\epsilon,1+\epsilon)\hat A_t)$；「变好越界截断、变差越界保留」，是 $L^{\mathrm{CPI}}$ 的悲观下界                                   |                                                             |
+| 完整 PPO 与 GAE              | $L^{\mathrm{CLIP}}-c_1 L^{\mathrm{VF}}+c_2 S[\pi_\theta]$ + 截断 GAE $\hat A_t=\sum_{l=0}^{T-t-1}(\gamma\lambda)^l\delta_{t+l}$ + 并行采样 + $K$ 轮 Adam |                                                             |
 
 ---
 
