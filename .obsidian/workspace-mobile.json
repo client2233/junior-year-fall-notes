@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "算法设计/00-引言·稳定匹配与五个典型问题.md",
+                "file": "算法设计/03-贪心·区间调度与交换论证.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "00-引言·稳定匹配与五个典型问题"
+              "title": "03-贪心·区间调度与交换论证"
             }
           },
           {
@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "泛函分析/01-预备·Zorn引理与向量空间.md",
+                "file": "泛函分析/12-连续线性算子·有界性与算子范数.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -55,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "01-预备·Zorn引理与向量空间"
+              "title": "12-连续线性算子·有界性与算子范数"
             }
           },
           {
@@ -64,7 +64,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "图论/31-习题与解答对照（第1–7章）.md",
+                "file": "图论/01-从关系到图·基本图族.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -72,7 +72,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "31-习题与解答对照（第1–7章）"
+              "title": "01-从关系到图·基本图族"
             }
           },
           {
@@ -81,7 +81,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "数理方程/38-第一至第五次作业汇总与解析.md",
+                "file": "数理方程/38-第一至第七次作业汇总与解析.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": null,
@@ -89,7 +89,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "38-第一至第五次作业汇总与解析"
+              "title": "38-第一至第七次作业汇总与解析"
             }
           },
           {
@@ -143,8 +143,7 @@
               "title": "00-期末复习总笔记"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -240,7 +239,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "数理方程/38-第一至第五次作业汇总与解析.md",
+            "file": "算法设计/03-贪心·区间调度与交换论证.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -296,34 +295,34 @@
       "bases:新建数据库": false
     }
   },
-  "active": "bd680baa061baacf",
+  "active": "5c56304ba4186875",
   "lastOpenFiles": [
-    "数理方程/11-Poisson积分公式与Dirichlet问题的可解性.md",
-    "泛函分析/01-预备·Zorn引理与向量空间.md",
+    "算法设计/04-贪心·最短路径与最小生成树.md",
+    "算法设计/03-贪心·区间调度与交换论证.md",
+    "图论/01-从关系到图·基本图族.md",
+    "图论/32-习题与解答对照（第8–14章与综合问题）.md",
+    "数理方程/38-第一至第七次作业汇总与解析.md",
+    "泛函分析/12-连续线性算子·有界性与算子范数.md",
     "随机过程/21-习题与作业汇总解析.md",
-    "图论/31-习题与解答对照（第1–7章）.md",
-    "图论/17-Hamilton圈与充分条件.md",
-    "数理方程/38-第一至第五次作业汇总与解析.md",
-    "数理方程/08-Green恒等式与Green表示公式.md",
-    "数理方程/07-基本解与广义函数.md",
-    "数理方程/06-Bochner方法与内部梯度估计.md",
-    "数理方程/05-下调和函数·弱极值原理与Hopf边界点引理.md",
-    "数理方程/04-调和函数·Harnack不等式与内部梯度估计.md",
-    "数理方程/03-调和函数·平均值性质与极值原理.md",
-    "数理方程/02-边值问题的开始·三类边界条件与Dirichlet原理.md",
-    "数理方程/01-从万有引力到Poisson方程.md",
+    "算法设计/02-图与图的遍历.md",
+    "算法设计/01-算法分析基础.md",
     "算法设计/00-引言·稳定匹配与五个典型问题.md",
-    "强化学习/00-期末复习总笔记.md",
-    "数值分析/34-线性方程组·迭代法的收敛性.md",
-    "信息论/04-Shannon-Fano-Elias编码与信道容量模型.md",
-    "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
-    "算法设计/17-NP完全问题·实例归约与分类.md",
-    "数理方程/42-第六次作业汇总与解析.md",
-    "算法设计/16-NP与计算的难解性·归约与NP类.md",
-    "算法设计/09-动态规划·带权区间调度与分段最小二乘.md",
-    "算法设计/08-分治·整数乘法·矩阵乘法·FFT.md",
-    "强化学习/14-TRPO 与 PPO.md",
-    "强化学习/11-值函数逼近与 TD(λ).md",
+    "泛函分析/11-Hilbert空间·正交基.md",
+    "泛函分析/10-Hilbert空间·正交分解.md",
+    "泛函分析/09-Hilbert空间·最佳逼近.md",
+    "泛函分析/08-Hilbert空间·基本性质.md",
+    "泛函分析/07-Banach空间·完备化与紧性.md",
+    "泛函分析/06-可分Banach空间.md",
+    "泛函分析/05-Banach空间.md",
+    "泛函分析/04-赋范空间.md",
+    "泛函分析/03-拓扑向量空间.md",
+    "泛函分析/02-度量空间与拓扑空间.md",
+    "泛函分析/01-预备·Zorn引理与向量空间.md",
+    "图论/23-边染色与Vizing定理.md",
+    "图论/31-习题与解答对照（第1–7章）.md",
+    "数理方程/11-Poisson积分公式与Dirichlet问题的可解性.md",
+    "数理方程/38-第一至第五次作业汇总与解析.md",
+    "图论/17-Hamilton圈与充分条件.md",
     "数理方程/images/fig-41-1-区域时空锥、特征曲面与弱间断跳跃.png",
     "数理方程/images/fig-39-1-时空锥与有限传播速度.png",
     "强化学习/images/fig-14-1-TRPO单调下界与PPO截断目标.png",
