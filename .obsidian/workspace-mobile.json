@@ -8,6 +8,23 @@
         "type": "tabs",
         "children": [
           {
+            "id": "5c56304ba4186875",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "算法设计/00-引言·稳定匹配与五个典型问题.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "00-引言·稳定匹配与五个典型问题"
+            }
+          },
+          {
             "id": "255419bcc137d161",
             "type": "leaf",
             "state": {
@@ -30,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
+                "file": "泛函分析/01-预备·Zorn引理与向量空间.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -38,24 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "23-习题汇总与解析（第4–5章：连续线性算子与四大定理）"
-            }
-          },
-          {
-            "id": "5c56304ba4186875",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "算法设计/06-分治·递推关系与逆序计数.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "06-分治·递推关系与逆序计数"
+              "title": "01-预备·Zorn引理与向量空间"
             }
           },
           {
@@ -64,7 +64,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "图论/29-平面图与对偶.md",
+                "file": "图论/31-习题与解答对照（第1–7章）.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -72,24 +72,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "29-平面图与对偶"
-            }
-          },
-          {
-            "id": "f281011de226d189",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "信息论/04-Shannon-Fano-Elias编码与信道容量模型.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "04-Shannon-Fano-Elias编码与信道容量模型"
+              "title": "31-习题与解答对照（第1–7章）"
             }
           },
           {
@@ -107,6 +90,23 @@
               },
               "icon": "lucide-file",
               "title": "38-第一至第五次作业汇总与解析"
+            }
+          },
+          {
+            "id": "f281011de226d189",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "信息论/04-Shannon-Fano-Elias编码与信道容量模型.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "04-Shannon-Fano-Elias编码与信道容量模型"
             }
           },
           {
@@ -132,19 +132,19 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "强化学习/11-值函数逼近与 TD(λ).md",
+                "file": "强化学习/00-期末复习总笔记.md",
                 "mode": "preview",
-                "source": false,
+                "source": true,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "11-值函数逼近与 TD(λ)"
+              "title": "00-期末复习总笔记"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -240,7 +240,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
+            "file": "数理方程/38-第一至第五次作业汇总与解析.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -296,34 +296,34 @@
       "bases:新建数据库": false
     }
   },
-  "active": "5fc3d7f335cec77e",
+  "active": "bd680baa061baacf",
   "lastOpenFiles": [
-    "泛函分析/15-连续线性算子·伴随算子.md",
-    "图论/29-平面图与对偶.md",
-    "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
-    "图论/28-完美图·Kneser图与列表染色.md",
+    "数理方程/11-Poisson积分公式与Dirichlet问题的可解性.md",
+    "泛函分析/01-预备·Zorn引理与向量空间.md",
     "随机过程/21-习题与作业汇总解析.md",
-    "算法设计/06-分治·递推关系与逆序计数.md",
-    "算法设计/05-贪心·Huffman编码与数据压缩.md",
-    "算法设计/04-贪心·最短路径与最小生成树.md",
-    "算法设计/03-贪心·区间调度与交换论证.md",
-    "算法设计/02-图与图的遍历.md",
-    "算法设计/01-算法分析基础.md",
-    "算法设计/00-引言·稳定匹配与五个典型问题.md",
-    "算法设计/15-网络流·带需求的流通与调查设计.md",
+    "图论/31-习题与解答对照（第1–7章）.md",
+    "图论/17-Hamilton圈与充分条件.md",
     "数理方程/38-第一至第五次作业汇总与解析.md",
-    "强化学习/11-值函数逼近与 TD(λ).md",
+    "数理方程/08-Green恒等式与Green表示公式.md",
+    "数理方程/07-基本解与广义函数.md",
+    "数理方程/06-Bochner方法与内部梯度估计.md",
+    "数理方程/05-下调和函数·弱极值原理与Hopf边界点引理.md",
+    "数理方程/04-调和函数·Harnack不等式与内部梯度估计.md",
+    "数理方程/03-调和函数·平均值性质与极值原理.md",
+    "数理方程/02-边值问题的开始·三类边界条件与Dirichlet原理.md",
+    "数理方程/01-从万有引力到Poisson方程.md",
+    "算法设计/00-引言·稳定匹配与五个典型问题.md",
+    "强化学习/00-期末复习总笔记.md",
     "数值分析/34-线性方程组·迭代法的收敛性.md",
-    "数值分析/31-线性方程组·矩阵三角分解.md",
-    "随机过程/27-第3章总览与勘误速查.md",
-    "随机过程/26-布朗运动的对称性、轨道性质与Markov性.md",
-    "数据结构/09-排序.md",
-    "数值分析/30-线性方程组·Gauss消去法与主元策略.md",
-    "数值分析/23-数值积分·复化求积与自适应算法.md",
-    "数值分析/29-线性方程组·范数、谱半径与条件数.md",
-    "数值分析/33-线性方程组·经典迭代法.md",
-    "数值分析/32-线性方程组·扰动分析与舍入误差.md",
-    "数值分析/36-线性方程组·预条件共轭梯度法.md",
+    "信息论/04-Shannon-Fano-Elias编码与信道容量模型.md",
+    "泛函分析/23-习题汇总与解析（第4–5章：连续线性算子与四大定理）.md",
+    "算法设计/17-NP完全问题·实例归约与分类.md",
+    "数理方程/42-第六次作业汇总与解析.md",
+    "算法设计/16-NP与计算的难解性·归约与NP类.md",
+    "算法设计/09-动态规划·带权区间调度与分段最小二乘.md",
+    "算法设计/08-分治·整数乘法·矩阵乘法·FFT.md",
+    "强化学习/14-TRPO 与 PPO.md",
+    "强化学习/11-值函数逼近与 TD(λ).md",
     "数理方程/images/fig-41-1-区域时空锥、特征曲面与弱间断跳跃.png",
     "数理方程/images/fig-39-1-时空锥与有限传播速度.png",
     "强化学习/images/fig-14-1-TRPO单调下界与PPO截断目标.png",
