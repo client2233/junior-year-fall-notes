@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "算法设计/09-动态规划·带权区间调度与分段最小二乘.md",
+                "file": "算法设计/12-网络流·最大流与最小割.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "09-动态规划·带权区间调度与分段最小二乘"
+              "title": "12-网络流·最大流与最小割"
             }
           },
           {
@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "泛函分析/17-大定理·Hahn-Banach延拓定理.md",
+                "file": "泛函分析/22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -55,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "17-大定理·Hahn-Banach延拓定理"
+              "title": "22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）"
             }
           },
           {
@@ -64,7 +64,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "图论/16-Euler遍历与圈分解.md",
+                "file": "图论/26-顶点染色与临界结构.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -72,7 +72,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "16-Euler遍历与圈分解"
+              "title": "26-顶点染色与临界结构"
             }
           },
           {
@@ -143,7 +143,8 @@
               "title": "00-期末复习总笔记"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -239,7 +240,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "算法设计/09-动态规划·带权区间调度与分段最小二乘.md",
+            "file": "随机过程/21-习题与作业汇总解析.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -295,34 +296,40 @@
       "bases:新建数据库": false
     }
   },
-  "active": "5c56304ba4186875",
+  "active": "255419bcc137d161",
   "lastOpenFiles": [
+    "算法设计/12-网络流·最大流与最小割.md",
     "数理方程/38-第一至第七次作业汇总与解析.md",
-    "数理方程/08-Green恒等式与Green表示公式.md",
-    "图论/16-Euler遍历与圈分解.md",
-    "随机过程/21-习题与作业汇总解析.md",
-    "泛函分析/17-大定理·Hahn-Banach延拓定理.md",
-    "图论/15-平均度与高连通子图.md",
-    "图论/14-Menger定理.md",
-    "图论/13-耳分解.md",
-    "图论/12-连通度与块.md",
-    "图论/11-矩阵树定理.md",
+    "图论/26-顶点染色与临界结构.md",
+    "图论/28-完美图·Kneser图与列表染色.md",
+    "图论/24-独立集·覆盖与极值.md",
+    "图论/25-Ramsey理论与概率方法.md",
+    "图论/23-边染色与Vizing定理.md",
+    "图论/90-Tutte轮定理与3连通结构.md",
+    "图论/29-平面图与对偶.md",
+    "图论/27-色多项式与高色数构造.md",
+    "图论/31-习题与解答对照（第1–7章）.md",
+    "图论/32-习题与解答对照（第8–14章与综合问题）.md",
+    "图论/19-Hall条件与亏量.md",
+    "图论/18-匹配与交错道路.md",
+    "图论/17-Hamilton圈与充分条件.md",
+    "图论/20-点覆盖与支配.md",
+    "图论/21-Tutte定理与因子.md",
     "图论/10-树的嵌入与密度条件.md",
-    "图论/09-删缩递推与Prüfer标号树.md",
     "图论/08-生成树·基本圈与基本割.md",
-    "图论/07-树的结构与等价刻画.md",
-    "图论/06-矩阵中的游走.md",
+    "泛函分析/22-习题汇总与解析（第1–3章：度量、Banach与Hilbert空间）.md",
+    "随机过程/21-习题与作业汇总解析.md",
     "图论/05-最长路·二部图与奇圈判据.md",
     "图论/04-游走·迹·路·圈与连通分支.md",
     "图论/03-度数列与Havel-Hakimi.md",
     "图论/02-度数·双重计数与同构.md",
-    "图论/01-从关系到图·基本图族.md",
-    "泛函分析/12-连续线性算子·有界性与算子范数.md",
-    "算法设计/09-动态规划·带权区间调度与分段最小二乘.md",
-    "算法设计/08-分治·整数乘法·矩阵乘法·FFT.md",
-    "算法设计/07-分治·最近点对.md",
-    "算法设计/06-分治·递推关系与逆序计数.md",
-    "算法设计/05-贪心·Huffman编码与数据压缩.md",
+    "泛函分析/21-大定理·开映射与闭图像定理.md",
+    "随机过程/images/fig-31-1-二维布朗运动与Blumenthal零一律.png",
+    "随机过程/images/fig-30-1-转移核算子半群与CK方程.png",
+    "随机过程/images/fig-29-1-停时与反射原理路径对称.png",
+    "随机过程/images/fig-28-1-马氏性过去现在未来与时间移位.png",
+    "信息论/images/fig-06-1-联合典型集与随机编码译码示意.png",
+    "信息论/images/fig-05-1-BSC_BEC_Z信道与容量曲线.png",
     "数理方程/images/fig-41-1-区域时空锥、特征曲面与弱间断跳跃.png",
     "数理方程/images/fig-39-1-时空锥与有限传播速度.png",
     "强化学习/images/fig-14-1-TRPO单调下界与PPO截断目标.png",
@@ -331,14 +338,8 @@
     "幽莉/歌曲/demo",
     "幽莉/歌曲",
     "幽莉/小剧场/images/06-无光水岸、反色爱心与后背系带.jpg",
-    "幽莉/小剧场/images/05-星骸歌姬与智能手机的惨烈一战.jpg",
-    "幽莉/小剧场/images/04-桂花糕保卫战与对称强迫症.jpg",
-    "幽莉/小剧场/images/03-深夜街角、黑猫与冰凉贴贴癖.jpg",
-    "幽莉/小剧场/images/02-五分钟离线期与长发自缠事故.jpg",
-    "幽莉/小剧场/images/01-静默剧场与合扇之后.jpg",
     "幽莉/小剧场/images",
     "幽莉/小剧场",
-    "幽莉/images/幽莉-高衩改良旗袍立绘.jpg",
     "幽莉/images",
     "幽莉",
     "数据结构/sketch-07-2411209-tree1.pdf",
